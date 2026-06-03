@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Hue of Huế — Homepage Redesign</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  deck-stage:not(:defined){visibility:hidden}
+  :root {
+    --type-title: 88px;
+    --type-display: 140px;
+    --type-subtitle: 52px;
+    --type-body: 36px;
+    --type-small: 28px;
+    --type-label: 22px;
+    --pad-x: 108px;
+    --pad-top: 100px;
+    --pad-bot: 84px;
+    --gap-title: 48px;
+    --gap-item: 32px;
+    --gold: #C99A3A;
+    --red:  #B7352A;
+    --purple: #6E4A7E;
+    --green: #4F6B4A;
+    --blue: #5F8FA3;
+    --dark: #0c0a09;
+    --paper: #fbfaf7;
+    --ink: #16120e;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  section { font-family: 'DTMeman', Arial, sans-serif; overflow: hidden; }
+  img { display: block; }
+
+  /* ── GLOBAL SLIDE ELEMENTS ── */
+  .rule { width: 56px; height: 2px; background: var(--gold); }
+  .label { font-size: var(--type-label); letter-spacing: .3em; text-transform: uppercase; font-weight: 400; opacity: .8; display: flex; align-items: center; gap: 16px; }
+  .label::before { content: ""; width: 44px; height: 1px; background: currentColor; }
+  .logo-w { height: 52px; filter: brightness(0) invert(1); }
+  .logo-g { height: 52px; }
+
+  /* ── SLIDE 1: COVER ── */
+  .s-cover { background: var(--dark); position: relative; }
+  .s-cover__media { position: absolute; inset: 0; }
+  .s-cover__media img { width: 100%; height: 100%; object-fit: cover; }
+  .s-cover__scrim { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(12,10,9,.65) 0%,rgba(12,10,9,.25) 35%,rgba(12,10,9,.8) 100%); }
+  .s-cover__in { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; padding: var(--pad-top) var(--pad-x) var(--pad-bot); }
+  .s-cover__logo { display: flex; align-items: center; gap: 20px; }
+  .s-cover__logo span { font-size: 20px; color: rgba(255,255,255,.55); letter-spacing: .06em; }
+  .s-cover__body { margin-top: auto; }
+  .s-cover__tag { font-size: var(--type-label); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .s-cover__tag::before { content: ""; width: 52px; height: 1px; background: var(--gold); }
+  .s-cover__h { font-size: 128px; font-weight: 500; color: #fff; line-height: .88; letter-spacing: -.02em; }
+  .s-cover__h em { display: block; font-style: normal; font-weight: 300; font-size: 76px; letter-spacing: .01em; opacity: .92; }
+  .s-cover__meta { margin-top: 40px; font-size: var(--type-small); color: rgba(255,255,255,.55); font-weight: 300; letter-spacing: .06em; }
+
+  /* ── SLIDE 2: BRIEF ── */
+  .s-brief { background: var(--paper); }
+  .s-brief__in { height: 100%; display: flex; padding: var(--pad-top) var(--pad-x) var(--pad-bot); gap: 80px; }
+  .s-brief__left { display: flex; flex-direction: column; justify-content: space-between; width: 400px; flex: none; }
+  .s-brief__lbl { font-size: var(--type-label); letter-spacing: .28em; text-transform: uppercase; color: #8c8378; }
+  .s-brief__quote { font-size: 28px; font-weight: 300; line-height: 1.6; color: #4a4339; max-width: 340px; }
+  .s-brief__words { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .s-brief__word { font-size: 122px; font-weight: 500; line-height: .88; letter-spacing: -.025em; color: var(--ink); }
+  .s-brief__word.dim { color: #c8c0b4; }
+
+  /* ── SLIDE 3: FIVE HUES ── */
+  .s-hues { background: var(--dark); position: relative; }
+  .s-hues__in { height: 100%; display: flex; flex-direction: column; padding: var(--pad-top) var(--pad-x) var(--pad-bot); }
+  .s-hues__hd { color: #fff; margin-bottom: 48px; }
+  .s-hues__hd h2 { font-size: var(--type-title); font-weight: 500; letter-spacing: -.015em; margin-top: 16px; }
+  .s-hues__cols { flex: 1; display: flex; gap: 2px; }
+  .s-hues__col { flex: 1; padding: 36px 28px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+  .s-hues__num { position: absolute; top: 24px; left: 28px; font-size: 18px; letter-spacing: .24em; color: rgba(255,255,255,.6); font-weight: 400; }
+  .s-hues__vi { font-size: 36px; font-weight: 500; color: #fff; line-height: 1.1; }
+  .s-hues__en { font-size: 20px; font-weight: 300; color: rgba(255,255,255,.75); margin-top: 6px; letter-spacing: .04em; }
+
+  /* ── SLIDE 4: SECTION HEADER "Three Directions" ── */
+  .s-section { position: relative; }
+  .s-section__bg { position: absolute; inset: 0; }
+  .s-section__bg img { width: 100%; height: 100%; object-fit: cover; }
+  .s-section__scrim { position: absolute; inset: 0; background: rgba(12,10,9,.72); }
+  .s-section__in { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: var(--pad-top) var(--pad-x); }
+  .s-section__no { font-size: var(--type-label); letter-spacing: .32em; color: var(--gold); margin-bottom: 28px; }
+  .s-section__h { font-size: var(--type-display); font-weight: 500; color: #fff; line-height: .88; letter-spacing: -.02em; }
+  .s-section__sub { font-size: var(--type-body); font-weight: 300; color: rgba(255,255,255,.75); margin-top: 36px; max-width: 720px; line-height: 1.5; }
+
+  /* ── SLIDES 5–6: DIRECTION SCREENS ── */
+  .s-dir { position: relative; }
+  .s-dir__split { height: 100%; display: grid; grid-template-columns: 440px 1fr; }
+  .s-dir__info { display: flex; flex-direction: column; justify-content: center; padding: var(--pad-top) 72px var(--pad-bot) var(--pad-x); background: var(--dark); }
+  .s-dir__letter { font-size: 220px; font-weight: 500; line-height: .8; letter-spacing: -.03em; opacity: .12; color: #fff; position: absolute; bottom: -20px; left: 60px; }
+  .s-dir__lbl { font-size: var(--type-label); letter-spacing: .28em; color: rgba(255,255,255,.6); margin-bottom: 28px; }
+  .s-dir__name { font-size: var(--type-subtitle); font-weight: 500; color: #fff; line-height: 1.05; letter-spacing: -.01em; margin-bottom: 28px; }
+  .s-dir__desc { font-size: var(--type-small); font-weight: 300; color: rgba(255,255,255,.78); line-height: 1.62; max-width: 310px; }
+  .s-dir__tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .s-dir__tag { font-size: 20px; padding: 7px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: rgba(255,255,255,.7); font-weight: 300; }
+  .s-dir__screen { position: relative; overflow: hidden; }
+  .s-dir__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+  /* ── SLIDE 7: RECOMMENDATION ── */
+  .s-rec { background: var(--dark); }
+  .s-rec__in { height: 100%; display: grid; grid-template-columns: 1fr 520px; }
+  .s-rec__screen { position: relative; overflow: hidden; }
+  .s-rec__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .s-rec__screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,rgba(12,10,9,0) 60%,rgba(12,10,9,.9) 100%); }
+  .s-rec__info { display: flex; flex-direction: column; justify-content: center; padding: var(--pad-top) var(--pad-x) var(--pad-bot) 64px; }
+  .s-rec__badge { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: #fff; font-size: 20px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; align-self: flex-start; margin-bottom: 32px; }
+  .s-rec__h { font-size: 72px; font-weight: 500; color: #fff; line-height: .92; letter-spacing: -.015em; margin-bottom: 28px; }
+  .s-rec__body { font-size: var(--type-small); font-weight: 300; color: rgba(255,255,255,.82); line-height: 1.62; max-width: 380px; }
+  .s-rec__pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .s-rec__pill { font-size: 20px; padding: 7px 16px; background: rgba(255,255,255,.1); border-radius: 999px; color: rgba(255,255,255,.8); font-weight: 300; }
+
+  /* ── SLIDE 8: PHOTO × ILLUSTRATION ── */
+  .s-illus { background: var(--dark); }
+  .s-illus__in { height: 100%; display: flex; flex-direction: column; padding: var(--pad-top) var(--pad-x) var(--pad-bot); }
+  .s-illus__hd { margin-bottom: 40px; }
+  .s-illus__hd h2 { font-size: var(--type-title); font-weight: 500; color: #fff; letter-spacing: -.015em; margin-top: 14px; }
+  .s-illus__cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .s-illus__half { position: relative; overflow: hidden; }
+  .s-illus__half img { width: 100%; height: 100%; object-fit: cover; }
+  .s-illus__half.line { background: var(--red); display: grid; place-items: center; }
+  .s-illus__half.line img { width: 90%; height: 90%; object-fit: contain; filter: brightness(0) invert(1); opacity: .82; }
+  .s-illus__cap { position: absolute; bottom: 28px; left: 28px; color: #fff; font-size: var(--type-small); font-weight: 400; letter-spacing: .12em; text-transform: uppercase; background: rgba(12,10,9,.55); padding: 8px 16px; border-radius: 4px; }
+
+  /* ── SLIDE 9: NEXT STEPS ── */
+  .s-next { background: var(--paper); }
+  .s-next__in { height: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .s-next__left { background: var(--ink); padding: var(--pad-top) 72px var(--pad-bot) var(--pad-x); display: flex; flex-direction: column; justify-content: space-between; }
+  .s-next__lbl { font-size: var(--type-label); letter-spacing: .28em; color: rgba(255,255,255,.55); text-transform: uppercase; }
+  .s-next__h { font-size: var(--type-title); font-weight: 500; color: #fff; line-height: 1.0; letter-spacing: -.015em; margin-top: 20px; }
+  .s-next__right { padding: var(--pad-top) var(--pad-x) var(--pad-bot) 72px; display: flex; flex-direction: column; justify-content: center; gap: var(--gap-item); }
+  .s-next__item { display: flex; flex-direction: column; gap: 10px; padding-bottom: var(--gap-item); border-bottom: 1px solid #e7e1d8; }
+  .s-next__item:last-child { border-bottom: 0; }
+  .s-next__n { font-size: 18px; font-weight: 500; color: var(--gold); letter-spacing: .24em; }
+  .s-next__t { font-size: 38px; font-weight: 500; color: var(--ink); line-height: 1.1; letter-spacing: -.01em; }
+  .s-next__d { font-size: var(--type-small); font-weight: 300; color: #4a4339; line-height: 1.55; }
+
+  /* entrance animations */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-deck-active] .anim-up { animation: up .7s var(--ease) both; }
+    [data-deck-active] .anim-up-2 { animation: up .7s var(--ease) .12s both; }
+    [data-deck-active] .anim-up-3 { animation: up .7s var(--ease) .22s both; }
+    [data-deck-active] .anim-fade { animation: fade .6s ease both; }
+    @keyframes up { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:none; } }
+    @keyframes fade { from { opacity:0; } to { opacity:1; } }
+  }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080" no-rail>
+
+<!-- ── SLIDE 1: COVER ── -->
+<section class="s-cover" data-label="Cover">
+  <div class="s-cover__media"><img src="img-dir-a.jpg" alt="" /></div>
+  <div class="s-cover__scrim"></div>
+  <div class="s-cover__in">
+    <div class="s-cover__logo anim-fade">
+      <img class="logo-w" src="../assets/logo/hue-of-hue-logo-white.png" alt="Hue of Huế" />
+    </div>
+    <div class="s-cover__body">
+      <div class="s-cover__tag anim-up">Homepage Redesign</div>
+      <h1 class="s-cover__h anim-up-2">
+        <em>A modern direction</em>
+        for Hue of Huế
+      </h1>
+      <div class="s-cover__meta anim-up-3">Design Exploration · June 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 2: THE BRIEF ── -->
+<section class="s-brief" data-label="The Brief">
+  <div class="s-brief__in">
+    <div class="s-brief__left">
+      <div>
+        <div class="s-brief__lbl anim-up">The Brief</div>
+        <div class="rule" style="margin-top:20px;"></div>
+      </div>
+      <p class="s-brief__quote anim-up-2">
+        "More modern, contemporary — experimental and bold in an artistic way. Photography and illustration as core design elements."
+      </p>
+    </div>
+    <div class="s-brief__words">
+      <div class="s-brief__word anim-up">Modern</div>
+      <div class="s-brief__word anim-up-2">Experimental</div>
+      <div class="s-brief__word dim anim-up-3">Bold</div>
+      <div class="s-brief__word dim" style="color:#e7e1d8; animation-delay:.32s" class="anim-up">Artistic</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 3: THE FIVE HUES ── -->
+<section class="s-hues" data-label="The Five Hues">
+  <div class="s-hues__in">
+    <div class="s-hues__hd anim-up">
+      <div class="label" style="color:rgba(255,255,255,.6)">Organising concept</div>
+      <h2>The Five Hues</h2>
+    </div>
+    <div class="s-hues__cols anim-up-2">
+      <div class="s-hues__col" style="background:#B7352A">
+        <span class="s-hues__num">01</span>
+        <div class="s-hues__vi">Ẩm thực<br>phong phú</div>
+        <div class="s-hues__en">Cuisine</div>
+      </div>
+      <div class="s-hues__col" style="background:#C99A3A">
+        <span class="s-hues__num">02</span>
+        <div class="s-hues__vi">Thếp vàng<br>di sản</div>
+        <div class="s-hues__en">Heritage</div>
+      </div>
+      <div class="s-hues__col" style="background:#6E4A7E">
+        <span class="s-hues__num">03</span>
+        <div class="s-hues__vi">Bề dày<br>tín ngưỡng</div>
+        <div class="s-hues__en">Devotion</div>
+      </div>
+      <div class="s-hues__col" style="background:#4F6B4A">
+        <span class="s-hues__num">04</span>
+        <div class="s-hues__vi">Phong tục<br>tập quán</div>
+        <div class="s-hues__en">Customs</div>
+      </div>
+      <div class="s-hues__col" style="background:#5F8FA3">
+        <span class="s-hues__num">05</span>
+        <div class="s-hues__vi">Di sản &amp;<br>tương lai</div>
+        <div class="s-hues__en">Tomorrow</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 4: DIRECTION A ── -->
+<section class="s-dir" data-label="Direction A — Cinematic">
+  <div class="s-dir__split">
+    <div class="s-dir__info">
+      <div class="s-dir__letter">A</div>
+      <div class="s-dir__lbl anim-up">Direction A</div>
+      <div class="s-dir__name anim-up-2">Cinematic</div>
+      <div class="s-dir__desc anim-up-3">Full-viewport, full-bleed photography with parallax. Story and type float over the image behind a soft cinematic scrim. Gold hairlines lead the eye. Immersive and filmic.</div>
+      <div class="s-dir__tags anim-up-3">
+        <span class="s-dir__tag">Full-bleed imagery</span>
+        <span class="s-dir__tag">Parallax</span>
+        <span class="s-dir__tag">Overlaid type</span>
+      </div>
+    </div>
+    <div class="s-dir__screen anim-fade">
+      <img src="img-dir-a.jpg" alt="Direction A screenshot" />
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 5: DIRECTION C ── -->
+<section class="s-dir" data-label="Direction C — Color Field">
+  <div class="s-dir__split" style="grid-template-columns:1fr 440px">
+    <div class="s-dir__screen anim-fade">
+      <img src="img-dir-c.jpg" alt="Direction C screenshot" style="object-position:center center" />
+    </div>
+    <div class="s-dir__info" style="padding-left:72px; padding-right:var(--pad-x)">
+      <div class="s-dir__letter" style="left:auto;right:56px">C</div>
+      <div class="s-dir__lbl anim-up">Direction C</div>
+      <div class="s-dir__name anim-up-2">Color Field</div>
+      <div class="s-dir__desc anim-up-3">Full-screen scroll-snap panels — each hue a bold colour field. Kinetic type clip-reveals as panels enter. A chamfer-framed photo sits on the colour ground. Hue dot navigator.</div>
+      <div class="s-dir__tags anim-up-3">
+        <span class="s-dir__tag">Scroll-snap</span>
+        <span class="s-dir__tag">Kinetic type</span>
+        <span class="s-dir__tag">Seal frame</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 6: RECOMMENDATION ── -->
+<section class="s-rec" data-label="The Recommendation">
+  <div class="s-rec__in">
+    <div class="s-rec__screen anim-fade">
+      <img src="img-hero.jpg" alt="Bold Riso Collage" />
+    </div>
+    <div class="s-rec__info">
+      <div class="s-rec__badge anim-up">★ Recommended</div>
+      <h2 class="s-rec__h anim-up-2">Bold<br>Riso<br>Collage</h2>
+      <p class="s-rec__body anim-up-3">The merge of A (parallax) and C (color field) — pushed into experimental territory. Photo and illustration play against each other, every panel.</p>
+      <div class="s-rec__pills anim-up-3">
+        <span class="s-rec__pill">Colour field</span>
+        <span class="s-rec__pill">Parallax</span>
+        <span class="s-rec__pill">Line engraving</span>
+        <span class="s-rec__pill">Kinetic type</span>
+        <span class="s-rec__pill">Halftone</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 7: PHOTO × ILLUSTRATION ── -->
+<section class="s-illus" data-label="Photo × Illustration">
+  <div class="s-illus__in">
+    <div class="s-illus__hd anim-up">
+      <div class="label" style="color:rgba(255,255,255,.6)">Core design move</div>
+      <h2>Photo × Illustration</h2>
+    </div>
+    <div class="s-illus__cols anim-up-2">
+      <div class="s-illus__half">
+        <img src="../assets/images/spirituality-temple.jpg" alt="Temple photograph" />
+        <div class="s-illus__cap">Photography</div>
+      </div>
+      <div class="s-illus__half line">
+        <img src="../assets/illustrations/spirituality-line.png" alt="Temple engraving" />
+        <div class="s-illus__cap">Line engraving</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 8: NEXT STEPS ── -->
+<section class="s-next" data-label="Next Steps">
+  <div class="s-next__in">
+    <div class="s-next__left">
+      <div>
+        <div class="s-next__lbl anim-up">What comes next</div>
+        <h2 class="s-next__h anim-up-2">Next<br>Steps</h2>
+      </div>
+      <img class="logo-g" src="../assets/logo/hue-of-hue-logo.png" alt="Hue of Huế" style="opacity:.9" />
+    </div>
+    <div class="s-next__right">
+      <div class="s-next__item anim-up">
+        <div class="s-next__n">01</div>
+        <div class="s-next__t">Build the full page</div>
+        <div class="s-next__d">Extend the recommended direction into a complete homepage — events section, footer, sub-navigation, and responsive breakpoints.</div>
+      </div>
+      <div class="s-next__item anim-up-2">
+        <div class="s-next__n">02</div>
+        <div class="s-next__t">Source brand illustrations</div>
+        <div class="s-next__d">Re-attach the Figma or provide the original engraving SVGs so the authentic hand-drawn artwork replaces the photo-derived line-art.</div>
+      </div>
+      <div class="s-next__item anim-up-3">
+        <div class="s-next__n">03</div>
+        <div class="s-next__t">Iterate &amp; refine</div>
+        <div class="s-next__d">Tune illustration opacity, parallax depth, and frame tilt via the live Tweaks panel — then promote to the canonical UI kit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hue of Huế — Editorial Grid</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ease:cubic-bezier(.22,1,.36,1);--ink:#16120e;--mut:#8c8378;--line:#e7e1d8;--page:#fbfaf7}
+  html{scroll-behavior:smooth}
+  body{font-family:'DTMeman',system-ui,sans-serif;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block}a{color:inherit;text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+
+  .progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;z-index:90;transition:transform .1s linear}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:80;background:rgba(251,250,247,.85);backdrop-filter:blur(12px) saturate(1.1);border-bottom:1px solid var(--line)}
+  .nav__in{max-width:1280px;margin:0 auto;padding:16px 48px;display:flex;align-items:center;gap:40px}
+  .nav__logo{height:38px}
+  .nav__links{display:flex;gap:30px;margin-left:6px}
+  .nav__links a{font-weight:300;font-size:15px;color:var(--ink);opacity:.7;transition:opacity .2s}
+  .nav__links a:hover{opacity:1}
+  .nav__right{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .lang{background:none;border:0;font-family:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+  .lang b{font-weight:600}.lang span{opacity:.35;margin:0 5px}
+  .navcta{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 7px 0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;white-space:nowrap;transition:transform .2s}
+  .navcta:hover{transform:translateY(-1px)}
+  .navcta i{width:26px;height:26px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:12px}
+
+  /* hero */
+  .hero{padding:78px 0 64px;position:relative}
+  .hero__grid{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:end}
+  .kick{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+  .kick::before{content:"";width:42px;height:1px;background:var(--gold)}
+  .hero h1{font-weight:500;font-size:clamp(96px,15.5vw,232px);line-height:.84;letter-spacing:-.025em;margin:20px 0 0}
+  .hero h1 em{font-style:normal;font-weight:300;font-size:.4em;letter-spacing:0;color:var(--mut);display:inline-block;vertical-align:top;margin-right:.1em}
+  .hero__lead{font-weight:300;font-size:20px;line-height:1.6;color:#4a4339;margin-bottom:26px}
+  .hero__cta{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 9px 0 26px;background:var(--gold);color:#fff;border-radius:999px;font-size:17px;transition:filter .2s,transform .2s}
+  .hero__cta:hover{filter:brightness(1.07);transform:translateY(-2px)}
+  .hero__cta i{width:34px;height:34px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal}
+  .hero__media{aspect-ratio:3/4;overflow:hidden;clip-path:polygon(0 0,calc(100% - 54px) 0,100% 54px,100% 100%,0 100%)}
+  .hero__media img{width:100%;height:100%;object-fit:cover}
+
+  /* index strip */
+  .index{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px}
+  .index__in{max-width:1280px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:repeat(5,1fr)}
+  .index__cell{padding:22px 0;display:flex;align-items:center;gap:14px;border-left:1px solid var(--line);padding-left:20px}
+  .index__cell:first-child{border-left:0;padding-left:0}
+  .index__dot{width:13px;height:13px;border-radius:50%;flex:none}
+  .index__no{font-size:12px;color:var(--mut);letter-spacing:.18em}
+  .index__nm{font-size:16px;font-weight:500}
+
+  /* chapter rows */
+  .chap{padding:104px 0;border-bottom:1px solid var(--line)}
+  .chap__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:36px;align-items:center}
+  .chap__txt{grid-column:1 / 6}
+  .chap__media{grid-column:7 / 13;aspect-ratio:4/3;overflow:hidden;clip-path:polygon(0 0,calc(100% - 56px) 0,100% 56px,100% 100%,0 100%)}
+  .chap.flip .chap__txt{grid-column:8 / 13;order:2}
+  .chap.flip .chap__media{grid-column:1 / 7;clip-path:polygon(56px 0,100% 0,100% 100%,0 100%,0 56px)}
+  .chap__media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .chap:hover .chap__media img{transform:scale(1.04)}
+  .chap__no{font-weight:500;font-size:clamp(50px,5.4vw,82px);line-height:.9;letter-spacing:-.02em}
+  .chap__lbl{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);margin:14px 0 18px}
+  .chap__lbl::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+  .chap h2{font-weight:500;font-size:clamp(40px,4.6vw,68px);line-height:.98;letter-spacing:-.01em}
+  .chap h2 span{display:block}
+  .chap p{font-weight:300;font-size:18px;line-height:1.62;color:#4a4339;max-width:430px;margin:24px 0 24px}
+  .chap__link{display:inline-flex;align-items:center;gap:11px;font-size:15px;letter-spacing:.04em;white-space:nowrap;border-bottom:1.5px solid;padding-bottom:5px;transition:gap .25s}
+  .chap__link:hover{gap:18px}
+  .chap__stat{display:flex;align-items:baseline;gap:14px;margin-top:26px}
+  .chap__stat b{font-size:clamp(42px,4.6vw,64px);font-weight:500;line-height:1}
+  .chap__stat span{font-size:15px;font-weight:300;color:var(--mut);max-width:140px;line-height:1.35}
+
+  /* heritage color-field row */
+  .field{padding:108px 0;color:#fff;position:relative;overflow:hidden}
+  .field__big{position:absolute;right:-1%;bottom:-22%;font-size:38vw;line-height:.7;font-weight:500;opacity:.12;pointer-events:none}
+  .field__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:36px;align-items:center;position:relative;z-index:2}
+  .field__l{grid-column:1 / 7}.field__r{grid-column:8 / 13}
+  .field h2{font-weight:500;font-size:clamp(48px,6vw,96px);line-height:.92;letter-spacing:-.015em}
+  .field h2 span{display:block}
+  .field p{font-weight:300;font-size:19px;line-height:1.6;opacity:.95;margin-top:18px;max-width:420px}
+  .field__stat b{font-size:clamp(72px,10vw,128px);font-weight:500;line-height:.9;display:block}
+  .field__stat span{font-size:17px;font-weight:300;opacity:.9}
+
+  /* reveal */
+  [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  [data-reveal].is-in{opacity:1;transform:none}
+
+  /* footer */
+  .foot{padding:96px 0 40px}
+  .foot__top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .foot__top h3{font-weight:400;font-size:clamp(32px,3.6vw,54px);line-height:1.06;max-width:560px;letter-spacing:-.01em}
+  .foot__cta{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 9px 0 26px;background:var(--ink);color:#fff;border-radius:999px;font-size:17px;transition:transform .2s}
+  .foot__cta:hover{transform:translateY(-2px)}
+  .foot__cta i{width:34px;height:34px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal}
+  .foot__bar{display:flex;justify-content:space-between;align-items:center;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;font-weight:300;color:var(--mut);flex-wrap:wrap;gap:12px}
+  .foot__logo{height:48px}
+
+  @media(max-width:900px){
+    .nav__links{display:none}
+    .hero__grid{grid-template-columns:1fr}.hero__media{display:none}
+    .chap__txt,.chap.flip .chap__txt,.chap__media,.chap.flip .chap__media{grid-column:1 / 13;order:0}
+    .index__in{grid-template-columns:1fr 1fr}.index__cell{border-left:0;padding-left:0}
+    .field__l,.field__r{grid-column:1 / 13}
+  }
+</style>
+</head>
+<body>
+<div class="progress" data-progress></div>
+
+<nav class="nav">
+  <div class="nav__in">
+    <img class="nav__logo" src="../assets/logo/hue-of-hue-logo.png" alt="Hue of Huế" />
+    <div class="nav__links" id="navlinks"></div>
+    <div class="nav__right">
+      <button class="lang" id="lang"><b data-vi>VN</b><span>/</span><b data-en style="font-weight:300">EN</b></button>
+      <a class="navcta" href="#chapters"><span data-t="cta">Khám phá</span><i>→</i></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="hero__grid">
+    <div>
+      <span class="kick" data-reveal data-t="tag">Sắc màu Cố đô</span>
+      <h1 data-reveal data-delay="60"><em data-t="pre">Về</em><span id="heroword">Huế</span></h1>
+    </div>
+    <div class="hero__media" data-reveal data-delay="160"><img id="heroimg" alt="" /></div>
+  </div>
+</header>
+
+<div class="hero wrap" style="padding-top:0">
+  <div class="hero__grid" style="align-items:start">
+    <div></div>
+    <div data-reveal data-delay="120">
+      <p class="hero__lead" data-t="blurb"></p>
+      <a class="hero__cta" href="#chapters"><span data-t="cta2">Bắt đầu hành trình</span><i>→</i></a>
+    </div>
+  </div>
+</div>
+
+<section class="index"><div class="index__in" id="indexstrip"></div></section>
+
+<main id="chapters"></main>
+
+<footer class="foot wrap">
+  <div class="foot__top">
+    <h3 data-reveal data-t="footh">Mỗi sắc màu là một câu chuyện đang chờ bạn khám phá.</h3>
+    <a class="foot__cta" href="#top" data-reveal><span data-t="footcta">Lên kế hoạch hành trình</span><i>→</i></a>
+  </div>
+  <div class="foot__bar">
+    <img class="foot__logo" src="../assets/logo/hue-of-hue-logo.png" alt="" />
+    <span>© 2026 Hue of Huế — Sở Du lịch Thành phố Huế</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="motion.js"></script>
+<script>
+(function(){
+  const {HUES,HERO,NAV,T}=window.HOH;
+  let lang=localStorage.getItem('hoh_lang')||'vi';
+  const COPY={
+    cta:{vi:'Khám phá',en:'Explore'}, cta2:HERO.cta, tag:HERO.tag, pre:HERO.pre, blurb:HERO.blurb,
+    footh:{vi:'Mỗi sắc màu là một câu chuyện đang chờ bạn khám phá.',en:'Every colour is a story waiting to be discovered.'},
+    footcta:{vi:'Lên kế hoạch hành trình',en:'Plan your journey'},
+  };
+
+  function buildIndex(){
+    const s=document.getElementById('indexstrip'); s.innerHTML='';
+    HUES.forEach(h=>{
+      const a=document.createElement('a'); a.href='#hue-'+h.id; a.className='index__cell'; a.setAttribute('data-reveal','');
+      a.innerHTML=`<span class="index__dot" style="background:${h.hue}"></span>
+        <span><span class="index__no">${h.no}</span><br><span class="index__nm">${lang==='vi'?h.short:h.shortEn}</span></span>`;
+      s.appendChild(a);
+    });
+  }
+
+  function buildChapters(){
+    const root=document.getElementById('chapters'); root.innerHTML='';
+    HUES.forEach((h,i)=>{
+      if(h.colorField){
+        const s=document.createElement('section'); s.className='field'; s.id='hue-'+h.id; s.style.background=h.hue;
+        s.innerHTML=`<div class="field__big">${h.no}</div>
+          <div class="field__grid wrap">
+            <div class="field__l">
+              <div class="chap__no" data-reveal style="color:#fff">${h.no}</div>
+              <div class="chap__lbl" data-reveal style="color:rgba(255,255,255,.85)"><span data-hue-short></span></div>
+              <h2 data-reveal data-delay="60"><span data-hue-t0></span><span data-hue-t1></span></h2>
+            </div>
+            <div class="field__r" data-reveal data-delay="140">
+              <p data-hue-body></p>
+              <div class="chap__stat field__stat" style="margin-top:30px"><b>${h.stat.n}</b><span data-hue-stat></span></div>
+            </div>
+          </div>`;
+        root.appendChild(s); fill(s,h);
+      } else {
+        const s=document.createElement('section'); s.className='chap'+(i%2?' flip':''); s.id='hue-'+h.id;
+        s.innerHTML=`<div class="chap__grid wrap">
+            <div class="chap__txt">
+              <div class="chap__no" data-reveal style="color:${h.hue}">${h.no}</div>
+              <div class="chap__lbl" data-reveal><span data-hue-short></span></div>
+              <h2 data-reveal data-delay="50" style="color:${h.hue}"><span data-hue-t0></span><span data-hue-t1></span></h2>
+              <p data-reveal data-delay="90" data-hue-body></p>
+              ${h.stat?`<div class="chap__stat" data-reveal style="color:${h.hue}"><b>${h.stat.n}</b><span data-hue-stat style="color:var(--mut)"></span></div>`:''}
+              <a class="chap__link" data-reveal href="#" onclick="return false" style="color:${h.hue}"><span data-hue-cta></span> →</a>
+            </div>
+            <div class="chap__media" data-reveal data-delay="120"><img alt=""></div>
+          </div>`;
+        s.querySelector('img').src=h.image;
+        root.appendChild(s); fill(s,h);
+      }
+    });
+  }
+
+  function fill(s,h){
+    s.querySelectorAll('[data-hue-short]').forEach(e=>e.textContent=(lang==='vi'?h.short:h.shortEn));
+    const t0=s.querySelector('[data-hue-t0]'),t1=s.querySelector('[data-hue-t1]');
+    if(t0)t0.textContent=h.title[lang][0]; if(t1)t1.textContent=h.title[lang][1];
+    const b=s.querySelector('[data-hue-body]'); if(b)b.textContent=h.body[lang];
+    const st=s.querySelector('[data-hue-stat]'); if(st&&h.stat)st.textContent=h.stat.label[lang];
+    const c=s.querySelector('[data-hue-cta]'); if(c)c.textContent=(lang==='vi'?'Khám phá':'Explore');
+  }
+
+  function applyStatic(){
+    document.documentElement.lang=lang;
+    document.getElementById('heroimg').src=HERO.image;
+    document.getElementById('heroword').textContent=HERO.word;
+    const nl=document.getElementById('navlinks'); nl.innerHTML='';
+    NAV.links[lang].forEach(l=>{const a=document.createElement('a');a.href='#';a.textContent=l;a.onclick=e=>e.preventDefault();nl.appendChild(a);});
+    document.querySelectorAll('[data-t]').forEach(e=>{const k=e.getAttribute('data-t');if(COPY[k])e.textContent=T(COPY[k],lang);});
+    const lb=document.getElementById('lang');
+    lb.querySelector('[data-vi]').style.fontWeight=lang==='vi'?600:300;
+    lb.querySelector('[data-en]').style.fontWeight=lang==='en'?600:300;
+  }
+
+  function render(){ applyStatic(); buildIndex(); buildChapters(); if(window.HOHMotion)window.HOHMotion.start(); }
+  render();
+  document.getElementById('lang').addEventListener('click',()=>{lang=lang==='vi'?'en':'vi';localStorage.setItem('hoh_lang',lang);render();});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+/* ============================================================================
+   HUE OF HUẾ — Design Tokens
+   Colors, type, spacing, radii, shadows and semantic styles.
+   "Hue of Huế" — every hue is a facet of Vietnam's imperial city.
+   Fonts: Inter (UI + display) and Archivo (editorial italic captions),
+   both loaded from Google Fonts — see fonts note at bottom.
+   ============================================================================ */
+
+/* ---- Brand typeface: DTMeman (self-hosted) + Archivo (CDN, editorial italic) ---- */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,300&display=swap');
+
+@font-face { font-family:'DTMeman'; src:url('fonts/DTMeman-Thin.ttf') format('truetype');      font-weight:100; font-style:normal; font-display:swap; }
+@font-face { font-family:'DTMeman'; src:url('fonts/DTMeman-ExtraLight.ttf') format('truetype'); font-weight:200; font-style:normal; font-display:swap; }
+@font-face { font-family:'DTMeman'; src:url('fonts/DTMeman-Light.ttf') format('truetype');     font-weight:300; font-style:normal; font-display:swap; }
+@font-face { font-family:'DTMeman'; src:url('fonts/DTMeman-Regular.ttf') format('truetype');   font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'DTMeman'; src:url('fonts/DTMeman-Medium.ttf') format('truetype');    font-weight:500; font-style:normal; font-display:swap; }
+@font-face { font-family:'DTMeman'; src:url('fonts/DTMeman-SemiBold.ttf') format('truetype');  font-weight:600; font-style:normal; font-display:swap; }
+@font-face { font-family:'DTMeman'; src:url('fonts/DTMeman-Bold.ttf') format('truetype');      font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:'DTMeman'; src:url('fonts/DTMeman-ExtraBold.ttf') format('truetype'); font-weight:800; font-style:normal; font-display:swap; }
+@font-face { font-family:'DTMeman'; src:url('fonts/DTMeman-Black.ttf') format('truetype');     font-weight:900; font-style:normal; font-display:swap; }
+
+:root {
+  /* ---- Brand: Imperial Gold (Hoàng Kim) — the primary signature color ---- */
+  --gold:         rgb(201, 154, 58);   /* #C99A3A — primary brand */
+  --gold-2:       rgb(202, 156, 61);   /* near-duplicate seen in file */
+  --gold-soft:    rgb(242, 210, 144);  /* #F2D290 — light gold / sand tint */
+  --coral:        rgb(226, 138, 130);  /* #E28A82 — warm accent */
+
+  /* ---- The Five Hues (Ngũ Sắc): each color = a cultural theme ----
+     Used as full-bleed section grounds + chamfered panels + matching buttons. */
+  --hue-red:      rgb(183, 53, 42);    /* #B7352A — Ẩm thực / Cuisine */
+  --hue-gold:     rgb(201, 154, 58);   /* #C99A3A — Di sản / Heritage  */
+  --hue-purple:   rgb(110, 74, 126);   /* #6E4A7E — Tín ngưỡng / Spirituality */
+  --hue-green:    rgb(79, 107, 74);    /* #4F6B4A — Phong tục / Traditions */
+  --hue-green-lt: rgb(130, 180, 121);  /* #82B479 — light green accent */
+  --hue-blue:     rgb(95, 143, 163);   /* #5F8FA3 — Tương lai / Future */
+
+  /* ---- Neutrals ---- */
+  --ink:          rgb(0, 0, 0);        /* #000 — primary text, lines, marks */
+  --earth:        rgb(85, 69, 57);     /* #554539 — warm brown ground (news) */
+  --gray-700:     rgb(112, 112, 112);  /* #707070 — hairlines, borders */
+  --gray-600:     rgb(140, 140, 140);  /* #8C8C8C — footer ground */
+  --gray-500:     rgb(157, 157, 157);  /* #9D9D9D — muted icons */
+  --gray-300:     rgb(193, 193, 193);  /* #C1C1C1 — disabled / faint rules */
+  --paper:        rgb(255, 255, 255);  /* #FFF — page ground */
+
+  /* ---- Semantic text ---- */
+  --fg-1:   var(--ink);                /* primary text */
+  --fg-2:   var(--earth);              /* secondary / warm text */
+  --fg-muted: var(--gray-500);         /* meta, captions on light */
+  --fg-on-color: var(--paper);         /* text on a hue ground */
+  --line:   var(--gray-700);           /* default hairline */
+
+  /* ---- Typography ---- */
+  --font-display: "DTMeman", system-ui, sans-serif;  /* hero + section titles */
+  --font-ui:      "DTMeman", system-ui, sans-serif;  /* body, nav, buttons */
+  --font-editorial: "Archivo", Georgia, serif;       /* italic captions/news */
+
+  /* Display scale — set TIGHT, near 1.0–1.15 line-height (imperial, monumental) */
+  --t-hero:      200px;  /* hero word "Huế" — Inter Medium */
+  --t-display:   100px;  /* section titles "THẾP VÀNG" — Inter Regular */
+  --t-display-lh: 1.1;   /* 110–115px on 100px */
+  --t-title:     40px;   /* card / sub titles */
+  --t-lead:      28px;   /* lead paragraph */
+  --t-body:      24px;   /* body — line-height 36px (1.5) */
+  --t-body-lh:   1.5;
+  --t-nav:       20px;   /* nav links — Inter Light */
+  --t-meta:      18px;   /* meta / lang toggle */
+  --t-small:     16px;   /* fine print — Inter Light */
+
+  --fw-thin:   100;
+  --fw-light:  300;
+  --fw-reg:    400;
+  --fw-medium: 500;
+
+  /* ---- Spacing (8px base; page gutter 240px on 1920 canvas = 12.5%) ---- */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 48px;
+  --sp-6: 64px;
+  --sp-7: 96px;
+  --sp-8: 144px;
+  --gutter: 240px;       /* desktop page margin on 1920 */
+
+  /* ---- Radii ---- */
+  --r-pill:   999px;     /* primary buttons (h64 → radius 32) */
+  --r-field:  15px;      /* search input (h29) */
+  --r-none:   0px;       /* color blocks, full-bleed panels */
+  --chamfer:  56px;      /* corner cut for the signature octagon panel */
+
+  /* ---- Borders ---- */
+  --bw-hair:   1px;      /* hairline rules */
+  --bw-field:  1px;      /* search border */
+  --bw-avatar: 1.5px;    /* avatar ring */
+  --bw-stroke: 2px;      /* button arrow ring */
+
+  /* ---- Elevation — the system is flat; depth comes from color blocks ---- */
+  --shadow-none: none;
+  --shadow-card: 0 18px 40px -24px rgba(0,0,0,.45);  /* used sparingly on floating cards */
+}
+
+/* ============================================================================
+   SEMANTIC ELEMENT STYLES — apply with class names below
+   ============================================================================ */
+
+.hoh-hero {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--t-hero);
+  line-height: 1;
+  color: var(--fg-1);
+  letter-spacing: -0.01em;
+}
+.hoh-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-reg);
+  font-size: var(--t-display);
+  line-height: var(--t-display-lh);
+  letter-spacing: 0.01em;
+  text-transform: uppercase; /* section titles are typically uppercase */
+}
+.hoh-title { font: var(--fw-reg) var(--t-title)/1.2 var(--font-display); }
+.hoh-lead  { font: var(--fw-light) var(--t-lead)/1.4 var(--font-ui); }
+.hoh-body  { font: var(--fw-reg) var(--t-body)/var(--t-body-lh) var(--font-ui); color: var(--fg-1); }
+.hoh-editorial { font: italic var(--fw-light) var(--t-body)/1.5 var(--font-editorial); }
+.hoh-nav   { font: var(--fw-light) var(--t-nav)/1 var(--font-ui); }
+.hoh-meta  { font: var(--fw-reg) var(--t-meta)/1 var(--font-ui); }
+.hoh-small { font: var(--fw-light) var(--t-small)/1.4 var(--font-ui); color: var(--fg-muted); }
+
+/* Signature chamfered "imperial seal" panel */
+.hoh-panel {
+  --c: var(--chamfer);
+  clip-path: polygon(
+    var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c),
+    100% calc(100% - var(--c)), calc(100% - var(--c)) 100%,
+    var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)
+  );
+}
+
+/* Pill button with circled arrow */
+.hoh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: 64px;
+  padding: 0 12px 0 29px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--gold);
+  color: var(--paper);
+  font: var(--fw-reg) var(--t-body)/1 var(--font-ui);
+  cursor: pointer;
+  transition: filter .18s ease, transform .12s ease;
+}
+.hoh-btn:hover  { filter: brightness(1.08); }
+.hoh-btn:active { transform: scale(.98); }
+.hoh-btn__arrow {
+  width: 41px; height: 41px; flex: none;
+  border-radius: 50%;
+  border: var(--bw-stroke) solid currentColor;
+  display: grid; place-items: center;
+}
+
+/*  FONTS
+    • DTMeman is the brand typeface (self-hosted in /fonts, all 9 weights, wired via
+      the @font-face block at the top of this file). The Figma reconstruction reported
+      "Inter" as a fallback guess; the real brand face is DTMeman.
+    • Archivo Light Italic (editorial captions) loads from Google Fonts via the @import
+      at the top of this file.
+    To use: just <link rel="stylesheet" href="colors_and_type.css"> (adjust the relative
+    path). The @font-face url()s resolve relative to THIS file, so fonts/ must sit beside it. */

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hue of Huế — Redesign Directions</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ease:cubic-bezier(.22,1,.36,1);
+    --ink:#16120e;--mut:#8c8378;--line:#e7e1d8;--page:#fbfaf7;
+    --red:#B7352A;--gold-hue:#C99A3A;--purple:#6E4A7E;--green:#4F6B4A;--blue:#5F8FA3;
+    --featured-hue:var(--red);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DTMeman',system-ui,sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 52px}
+
+  /* ── PARALLAX HERO ── */
+  .hero{position:relative;height:100vh;min-height:680px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  .hero__px{position:absolute;inset:-12% 0;will-change:transform;z-index:0}
+  .hero__px img{width:100%;height:100%;object-fit:cover}
+  .hero__scrim{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(12,10,9,.55) 0%,rgba(12,10,9,.0) 28%,rgba(12,10,9,.2) 55%,rgba(12,10,9,.9) 100%)}
+  .hero__logo{position:absolute;top:36px;left:52px;z-index:3}
+  .hero__logo img{height:44px;filter:brightness(0) invert(1)}
+  .hero__meta{position:absolute;top:44px;right:52px;z-index:3;text-align:right;color:rgba(255,255,255,.5);font-weight:300;font-size:14px;line-height:1.5}
+  .hero__in{position:relative;z-index:3;padding:0 52px 64px}
+  .hero__kick{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:18px}
+  .hero__kick::before{content:"";width:44px;height:1px;background:var(--gold)}
+  .hero__h{font-size:clamp(80px,13.5vw,200px);font-weight:500;color:#fff;line-height:.84;letter-spacing:-.025em}
+  .hero__sub{margin-top:22px;font-size:20px;font-weight:300;color:rgba(255,255,255,.75);max-width:560px;line-height:1.6}
+  .hero__cue{position:absolute;right:52px;bottom:68px;z-index:4;color:rgba(255,255,255,.5);font-size:11px;letter-spacing:.26em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hero__cue::after{content:"";width:1px;height:44px;background:rgba(255,255,255,.5);animation:cue 2.4s ease infinite}
+  @keyframes cue{0%{transform:scaleY(.2);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(.2);transform-origin:bottom}}
+  @media(prefers-reduced-motion:reduce){.hero__cue::after{animation:none}}
+
+  /* hue stripe at hero bottom */
+  .hero__stripe{position:absolute;bottom:0;left:0;right:0;z-index:4;display:flex;height:8px;transition:height .45s var(--ease)}
+  .hero__stripe span{flex:1}
+  body.stripe-thick .hero__stripe{height:18px}
+  body.stripe-hidden .hero__stripe{height:0;overflow:hidden}
+
+  /* ── FIVE HUES INDEX ── */
+  .hues-index{display:flex;overflow:hidden;max-height:400px;transition:max-height .55s var(--ease),opacity .4s}
+  body.hide-hue-index .hues-index{max-height:0;opacity:0;pointer-events:none}
+  .hue-cell{flex:1;min-height:200px;padding:32px 24px 28px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;text-decoration:none;cursor:default}
+  .hue-cell__no{position:absolute;top:20px;left:24px;font-size:12px;letter-spacing:.22em;color:rgba(255,255,255,.5)}
+  .hue-cell__ghost{position:absolute;right:-8px;bottom:-20px;font-size:96px;font-weight:500;color:rgba(255,255,255,.12);line-height:1;letter-spacing:-.04em;pointer-events:none;user-select:none}
+  .hue-cell__vi{font-size:22px;font-weight:500;color:#fff;line-height:1.15}
+  .hue-cell__en{font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin-top:5px;letter-spacing:.08em}
+  .hue-cell::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.28)}
+
+  /* ── NAV / HEAD ── */
+  .sect-head{padding:56px 0 6px}
+  .kick{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+  .kick::before{content:"";width:42px;height:1px;background:var(--gold)}
+  .sect-head h2{font-weight:500;font-size:clamp(36px,4.5vw,64px);line-height:1.0;letter-spacing:-.02em;margin:16px 0 14px}
+  .sect-head p{font-weight:300;font-size:19px;line-height:1.6;color:#4a4339;max-width:680px}
+
+  /* ── FEATURED CARD ── */
+  .feature{display:grid;grid-template-columns:1.05fr 1fr;gap:0;margin:32px 0 8px;
+    border:1px solid var(--line);background:#fff;overflow:hidden;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .feature:hover{transform:translateY(-5px);box-shadow:0 36px 70px -44px rgba(0,0,0,.42)}
+  .feature__thumb{position:relative;min-height:340px;display:flex;overflow:hidden}
+  .feature__fld{flex:1;background:var(--featured-hue);position:relative;z-index:1;overflow:hidden;transition:background .45s var(--ease)}
+  .feature__fld .mini{position:absolute;left:30px;bottom:26px;z-index:2;color:#fff}
+  .feature__fld .mini em{font-style:normal;font-weight:300;font-size:15px;opacity:.85;display:block}
+  .feature__fld .mini b{font-weight:500;font-size:52px;line-height:.86;letter-spacing:-.01em}
+  .feature__halft{position:absolute;inset:0;z-index:4;pointer-events:none;
+    background-image:radial-gradient(rgba(10,8,6,.5) 1px,transparent 1.5px);background-size:5px 5px;
+    mix-blend-mode:multiply;opacity:.32}
+  .feature__ph{flex:1;position:relative;overflow:hidden;clip-path:polygon(46px 0,100% 0,100% 100%,0 100%,0 46px)}
+  .feature__ph img{width:100%;height:100%;object-fit:cover}
+  .feature__ph .wash{position:absolute;inset:0;background:var(--featured-hue);mix-blend-mode:multiply;opacity:.16;transition:background .45s var(--ease)}
+  .feature__body{padding:42px 44px;display:flex;flex-direction:column;justify-content:center}
+  .feature__tag{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--featured-hue);padding:7px 14px;border-radius:999px;margin-bottom:18px;transition:background .45s var(--ease)}
+  .feature__no{font-size:12px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
+  .feature__t{font-weight:500;font-size:clamp(34px,3.4vw,46px);letter-spacing:-.015em;margin:8px 0 12px;line-height:1}
+  .feature__d{font-weight:300;font-size:17px;line-height:1.62;color:#4a4339;max-width:520px}
+  .feature__tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+  .feature__open{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;height:52px;padding:0 9px 0 26px;background:var(--featured-hue);color:#fff;border-radius:999px;font-size:16px;transition:filter .2s,gap .25s,background .45s var(--ease)}
+  .feature__open:hover{filter:brightness(1.08);gap:18px}
+  .feature__open i{width:34px;height:34px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal}
+
+  /* ── DIRECTION CARDS ── */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:28px 0 100px}
+  .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);overflow:hidden;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -40px rgba(0,0,0,.4)}
+  .card__hue-bar{height:4px;width:100%;background:var(--chue,var(--gold));transition:height .35s var(--ease)}
+  body.card-no-hue .card__hue-bar{height:0}
+  body.card-fat-hue .card__hue-bar{height:8px}
+  .thumb{height:300px;position:relative;overflow:hidden}
+  .card__body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+  .card__no{font-size:12px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
+  .card__t{font-weight:500;font-size:30px;letter-spacing:-.01em;margin:8px 0 10px}
+  .card__d{font-weight:300;font-size:15.5px;line-height:1.6;color:#4a4339;flex:1}
+  .card__tags{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 20px}
+  .tag{font-size:11.5px;letter-spacing:.05em;padding:5px 11px;border-radius:999px;background:#f3efe8;color:#6a6258}
+  .open{display:inline-flex;align-items:center;gap:11px;align-self:flex-start;height:46px;padding:0 8px 0 22px;background:var(--ink);color:#fff;border-radius:999px;font-size:15px;transition:gap .25s}
+  .open:hover{gap:18px}
+  .open i{width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:13px}
+
+  /* thumbnail styles */
+  .tA{background:#0c0a09}
+  .tA img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
+  .tA .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.2),rgba(12,10,9,.85))}
+  .tA .cap{position:absolute;left:22px;bottom:20px;z-index:2;color:#fff}
+  .tA .cap small{font-size:11px;letter-spacing:.26em;opacity:.85;display:flex;align-items:center;gap:8px}
+  .tA .cap small::before{content:"";width:24px;height:1px;background:var(--gold)}
+  .tA .cap b{display:block;font-weight:500;font-size:48px;line-height:.92;letter-spacing:-.01em;margin-top:6px}
+
+  .tB{background:#fbfaf7;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between}
+  .tB .big{font-weight:500;font-size:84px;line-height:.82;letter-spacing:-.03em;color:var(--ink)}
+  .tB .big em{font-style:normal;font-weight:300;font-size:.32em;color:var(--mut);display:block}
+  .tB .dots{display:flex;gap:0;border-top:1px solid var(--line);padding-top:14px}
+  .tB .dc{flex:1;display:flex;align-items:center;gap:7px;border-left:1px solid var(--line);padding-left:10px}
+  .tB .dc:first-child{border-left:0;padding-left:0}
+  .tB .dc span{width:9px;height:9px;border-radius:50%}
+  .tB .dc i{font-style:normal;font-size:10px;color:var(--mut)}
+  .tB .notch{position:absolute;top:0;right:0;width:0;height:0;border-top:34px solid var(--page);border-left:34px solid transparent}
+
+  .tC{display:flex}
+  .tC .col{flex:1}
+  .tC .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:170px;overflow:hidden;
+    clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% calc(100% - 28px),calc(100% - 28px) 100%,28px 100%,0 calc(100% - 28px),0 28px)}
+  .tC .seal img{width:100%;height:100%;object-fit:cover}
+  .tC .lbl{position:absolute;left:22px;bottom:18px;color:#fff;font-weight:500;font-size:30px;line-height:.92;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+
+  /* ── SECTION DIVIDER: full-bleed hue band ── */
+  .hue-divider{display:flex;height:120px;transition:height .45s var(--ease),opacity .4s}
+  body.hide-dividers .hue-divider{height:0;opacity:0;overflow:hidden}
+  body.thick-dividers .hue-divider{height:200px}
+  .hue-divider span{flex:1;display:flex;align-items:center;justify-content:center}
+  .hue-divider span em{font-style:normal;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:300}
+
+  /* reveal */
+  [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  /* ── FIVE-PANEL PARALLAX SPLIT ── */
+  .hue-split{display:flex;height:100vh;min-height:560px;overflow:hidden;position:relative;transition:opacity .4s}
+  body.hide-split .hue-split{height:0;overflow:hidden;opacity:0;pointer-events:none}
+  .hue-split__col{flex:1;position:relative;overflow:hidden;transition:flex .5s var(--ease)}
+  .hue-split__col:hover{flex:2.4}
+  .hue-split__field{position:absolute;inset:0;z-index:0}
+  .hue-split__px{position:absolute;inset:-14% 0;z-index:1;will-change:transform}
+  .hue-split__px img{width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.55}
+  .hue-split__label{position:absolute;bottom:0;left:0;right:0;z-index:3;padding:22px 18px;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);transition:opacity .3s}
+  .hue-split__no{font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.65);font-weight:300}
+  .hue-split__vi{font-size:clamp(16px,1.6vw,24px);font-weight:500;color:#fff;line-height:1.1;margin-top:4px}
+  .hue-split__en{font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin-top:3px;letter-spacing:.06em}
+
+  /* ── MID-PAGE PARALLAX BREAK ── */
+  .mid-px{position:relative;height:80vh;min-height:480px;overflow:hidden;display:flex;align-items:center;transition:height .5s var(--ease)}
+  body.hide-mid-px .mid-px{height:0;overflow:hidden}
+  body.mid-px-full .mid-px{height:100vh}
+  .mid-px__img{position:absolute;inset:-12% 0;will-change:transform;z-index:0}
+  .mid-px__img img{width:100%;height:100%;object-fit:cover}
+  .mid-px__hue{position:absolute;inset:0;z-index:1;opacity:.72;transition:background .45s var(--ease)}
+  .mid-px__scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(12,10,9,.78) 0%,rgba(12,10,9,.2) 55%,rgba(12,10,9,.0) 100%)}
+  .mid-px__in{position:relative;z-index:3;padding:0 52px;max-width:680px}
+  .mid-px__kick{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .mid-px__kick::before{content:"";width:38px;height:1px;background:var(--gold)}
+  .mid-px__h{font-size:clamp(56px,8vw,120px);font-weight:500;color:#fff;line-height:.88;letter-spacing:-.025em}
+  .mid-px__sub{font-size:20px;font-weight:300;color:rgba(255,255,255,.78);margin-top:18px;line-height:1.58}
+
+  /* ── CLOSING PARALLAX ── */
+  .close-px{position:relative;height:100vh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;transition:height .5s var(--ease)}
+  body.hide-close-px .close-px{height:0;overflow:hidden}
+  .close-px__img{position:absolute;inset:-12% 0;will-change:transform;z-index:0}
+  .close-px__img img{width:100%;height:100%;object-fit:cover}
+  .close-px__hue{position:absolute;inset:0;z-index:1;opacity:.48;transition:background .45s var(--ease)}
+  .close-px__scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(12,10,9,.9) 0%,rgba(12,10,9,.18) 52%,rgba(12,10,9,.04) 100%)}
+  .close-px__in{position:relative;z-index:3;padding:0 52px 72px;width:100%}
+  .close-px__h{font-size:clamp(60px,8.5vw,128px);font-weight:500;color:#fff;line-height:.86;letter-spacing:-.025em}
+  .close-px__stripe{display:flex;height:5px;margin-top:36px}
+  .close-px__stripe span{flex:1}
+  .close-px__en{font-size:19px;font-weight:300;color:rgba(255,255,255,.6);margin-top:14px;letter-spacing:.06em}
+
+  @media(max-width:980px){
+    .hero__sub{display:none}
+    .hues-index{flex-wrap:wrap}.hue-cell{min-width:50%}
+    .hue-split{height:56vw;min-height:280px}
+    .feature{grid-template-columns:1fr}.feature__thumb{min-height:240px}
+    .grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+    .hue-divider{height:60px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero" id="top">
+  <div class="hero__px" id="heroParallax"><img src="../assets/images/hero-huong-river.png" alt="Sông Hương" /></div>
+  <div class="hero__scrim"></div>
+  <div class="hero__logo"><img src="../assets/logo/hue-of-hue-logo.png" alt="Hue of Huế" /></div>
+  <div class="hero__meta">Homepage redesign — exploration<br>5 directions · June 2026</div>
+  <div class="hero__in">
+    <div class="hero__kick">Modern &amp; contemporary</div>
+    <h1 class="hero__h">Ways<br>forward.</h1>
+    <p class="hero__sub">Same five-hue story — experimental, bold, artistic. Each direction is a live page with motion and a VN&nbsp;/&nbsp;EN toggle.</p>
+  </div>
+  <div class="hero__cue">Scroll</div>
+  <div class="hero__stripe" id="hueStripe">
+    <span style="background:#B7352A"></span>
+    <span style="background:#C99A3A"></span>
+    <span style="background:#6E4A7E"></span>
+    <span style="background:#4F6B4A"></span>
+    <span style="background:#5F8FA3"></span>
+  </div>
+</section>
+
+<!-- ── FIVE HUES INDEX ── -->
+<div class="hues-index" id="huesIndex">
+  <div class="hue-cell" style="background:#B7352A"><span class="hue-cell__no">01</span><span class="hue-cell__ghost">01</span><div class="hue-cell__vi">Ẩm thực<br>phong phú</div><div class="hue-cell__en">Cuisine</div></div>
+  <div class="hue-cell" style="background:#C99A3A"><span class="hue-cell__no">02</span><span class="hue-cell__ghost">02</span><div class="hue-cell__vi">Thếp vàng<br>di sản</div><div class="hue-cell__en">Heritage</div></div>
+  <div class="hue-cell" style="background:#6E4A7E"><span class="hue-cell__no">03</span><span class="hue-cell__ghost">03</span><div class="hue-cell__vi">Bề dày<br>tín ngưỡng</div><div class="hue-cell__en">Devotion</div></div>
+  <div class="hue-cell" style="background:#4F6B4A"><span class="hue-cell__no">04</span><span class="hue-cell__ghost">04</span><div class="hue-cell__vi">Phong tục<br>tập quán</div><div class="hue-cell__en">Customs</div></div>
+  <div class="hue-cell" style="background:#5F8FA3"><span class="hue-cell__no">05</span><span class="hue-cell__ghost">05</span><div class="hue-cell__vi">Di sản &amp;<br>tương lai</div><div class="hue-cell__en">Tomorrow</div></div>
+</div>
+
+<!-- ── FIVE-PANEL PARALLAX SPLIT ── -->
+<section class="hue-split" id="hueSplit">
+  <div class="hue-split__col">
+    <div class="hue-split__field" style="background:#B7352A"></div>
+    <div class="hue-split__px" data-spx="0" data-spxspeed="0.14"><img src="../assets/images/cuisine-comhen.jpg" alt=""></div>
+    <div class="hue-split__label"><div class="hue-split__no">01</div><div class="hue-split__vi">Ẩm thực<br>phong phú</div><div class="hue-split__en">Cuisine</div></div>
+  </div>
+  <div class="hue-split__col">
+    <div class="hue-split__field" style="background:#C99A3A"></div>
+    <div class="hue-split__px" data-spx="1" data-spxspeed="0.1"><img src="../assets/images/hero-huong-river.png" alt=""></div>
+    <div class="hue-split__label"><div class="hue-split__no">02</div><div class="hue-split__vi">Thếp vàng<br>di sản</div><div class="hue-split__en">Heritage</div></div>
+  </div>
+  <div class="hue-split__col">
+    <div class="hue-split__field" style="background:#6E4A7E"></div>
+    <div class="hue-split__px" data-spx="2" data-spxspeed="0.18"><img src="../assets/images/spirituality-temple.jpg" alt=""></div>
+    <div class="hue-split__label"><div class="hue-split__no">03</div><div class="hue-split__vi">Bề dày<br>tín ngưỡng</div><div class="hue-split__en">Devotion</div></div>
+  </div>
+  <div class="hue-split__col">
+    <div class="hue-split__field" style="background:#4F6B4A"></div>
+    <div class="hue-split__px" data-spx="3" data-spxspeed="0.12"><img src="../assets/images/traditions-phaplam.jpg" alt=""></div>
+    <div class="hue-split__label"><div class="hue-split__no">04</div><div class="hue-split__vi">Phong tục<br>tập quán</div><div class="hue-split__en">Customs</div></div>
+  </div>
+  <div class="hue-split__col">
+    <div class="hue-split__field" style="background:#5F8FA3"></div>
+    <div class="hue-split__px" data-spx="4" data-spxspeed="0.16"><img src="../assets/images/future-cityscape.jpg" alt=""></div>
+    <div class="hue-split__label"><div class="hue-split__no">05</div><div class="hue-split__vi">Di sản &amp;<br>tương lai</div><div class="hue-split__en">Tomorrow</div></div>
+  </div>
+</section>
+
+<!-- ── SECTION HEAD ── -->
+<div class="wrap sect-head" data-reveal>
+  <span class="kick">Direction exploration</span>
+  <h2>Five ways forward.</h2>
+  <p>Start with the recommended <b>Bold Riso Collage</b> below — where photography and illustration play against each other on every panel — or compare the four other directions.</p>
+</div>
+
+<!-- ── FEATURED ── -->
+<a class="wrap feature" id="featureCard" href="direction-ac-bold.html" style="display:grid" data-reveal>
+  <div class="feature__thumb">
+    <div class="feature__fld" id="featureFld">
+      <div class="mini"><em>Sắc màu Cố đô</em><b>Về<br>Huế</b></div>
+    </div>
+    <div class="feature__ph"><img src="../assets/images/cuisine-comhen.jpg" alt="" /><div class="wash" id="featureWash"></div></div>
+    <div class="feature__halft"></div>
+  </div>
+  <div class="feature__body">
+    <span class="feature__tag" id="featureTag">★ Recommended — bold A + C</span>
+    <div class="feature__no">Direction A+C · Bold</div>
+    <div class="feature__t">Bold Riso Collage</div>
+    <div class="feature__d">Each hue is a colour field where a detailed line <b>engraving</b> of the scene plays against a crisp, seal-framed <b>photo</b> of the same subject — over a halftone print texture, with oversized type, an outline numeral and parallax. Scroll-snap, hue navigator, VN / EN.</div>
+    <div class="feature__tags"><span class="tag">Photo × illustration</span><span class="tag">Riso / halftone</span><span class="tag">Collage</span><span class="tag">Kinetic type</span><span class="tag">Parallax</span></div>
+    <span class="feature__open" id="featureOpen">Open recommended <i>→</i></span>
+  </div>
+</a>
+
+<!-- ── MID-PAGE PARALLAX BREAK ── -->
+<section class="mid-px" id="midPx">
+  <div class="mid-px__img" data-midpx><img src="../assets/images/traditions-phaplam.jpg" alt=""></div>
+  <div class="mid-px__hue" id="midPxHue" style="background:#4F6B4A"></div>
+  <div class="mid-px__scrim"></div>
+  <div class="mid-px__in">
+    <div class="mid-px__kick">Sắc màu Cố đô</div>
+    <h2 class="mid-px__h">Năm sắc màu.<br>Một Cố đô.</h2>
+    <p class="mid-px__sub">Five colours, five stories — the city of Huế told through taste, heritage, devotion, custom and tomorrow.</p>
+  </div>
+</section>
+
+<!-- ── HUE DIVIDER 1 (red · purple) ── -->
+<div class="hue-divider" data-reveal>
+  <span style="background:#B7352A"><em>Ẩm thực</em></span>
+  <span style="background:#C99A3A"><em>Di sản</em></span>
+  <span style="background:#6E4A7E"><em>Tín ngưỡng</em></span>
+  <span style="background:#4F6B4A"><em>Phong tục</em></span>
+  <span style="background:#5F8FA3"><em>Tương lai</em></span>
+</div>
+
+<!-- ── DIRECTIONS GRID ── -->
+<div class="wrap grid">
+  <!-- A -->
+  <a class="card" href="direction-a-cinematic.html" data-reveal>
+    <div class="card__hue-bar" style="--chue:#B7352A"></div>
+    <div class="thumb tA">
+      <img src="../assets/images/spirituality-temple.jpg" alt="" />
+      <div class="scrim"></div>
+      <div class="cap"><small>01 — Tín ngưỡng</small><b>Bề dày<br>tín ngưỡng</b></div>
+    </div>
+    <div class="card__body">
+      <div class="card__no">Direction A</div>
+      <div class="card__t">Cinematic</div>
+      <div class="card__d">Full-viewport, full-bleed photography with parallax. Type and story float over the image behind a soft scrim. Immersive and filmic.</div>
+      <div class="card__tags"><span class="tag">Full-bleed imagery</span><span class="tag">Parallax</span><span class="tag">Overlaid type</span></div>
+      <span class="open">Open direction <i>→</i></span>
+    </div>
+  </a>
+
+  <!-- B -->
+  <a class="card" href="direction-b-editorial.html" data-reveal>
+    <div class="card__hue-bar" style="--chue:#C99A3A"></div>
+    <div class="thumb tB">
+      <div class="notch"></div>
+      <div class="big"><em>Về</em>Huế</div>
+      <div class="dots">
+        <div class="dc"><span style="background:#B7352A"></span><i>01</i></div>
+        <div class="dc"><span style="background:#C99A3A"></span><i>02</i></div>
+        <div class="dc"><span style="background:#6E4A7E"></span><i>03</i></div>
+        <div class="dc"><span style="background:#4F6B4A"></span><i>04</i></div>
+        <div class="dc"><span style="background:#5F8FA3"></span><i>05</i></div>
+      </div>
+    </div>
+    <div class="card__body">
+      <div class="card__no">Direction B</div>
+      <div class="card__t">Editorial Grid</div>
+      <div class="card__d">Light, airy and Swiss. A sharp asymmetric grid, oversized hue-coloured headlines, numbered chapters and a five-hue index. The chamfer survives as a crisp corner-notch on every image.</div>
+      <div class="card__tags"><span class="tag">Asymmetric grid</span><span class="tag">Whitespace</span><span class="tag">Chamfer accent</span></div>
+      <span class="open">Open direction <i>→</i></span>
+    </div>
+  </a>
+
+  <!-- C -->
+  <a class="card" href="direction-c-colorfield.html" data-reveal>
+    <div class="card__hue-bar" style="--chue:#6E4A7E"></div>
+    <div class="thumb tC">
+      <div class="col" style="background:#B7352A"></div>
+      <div class="col" style="background:#6E4A7E"></div>
+      <div class="seal"><img src="../assets/images/traditions-phaplam.jpg" alt="" /></div>
+      <div class="lbl">Sắc<br>màu</div>
+    </div>
+    <div class="card__body">
+      <div class="card__no">Direction C</div>
+      <div class="card__t">Color Field</div>
+      <div class="card__d">A gallery you scroll through. Each hue is a full-screen colour field with kinetic type that animates in, the photo framed inside the signature chamfered seal. Snap navigation.</div>
+      <div class="card__tags"><span class="tag">Scroll-snap</span><span class="tag">Kinetic type</span><span class="tag">Seal frame</span></div>
+      <span class="open">Open direction <i>→</i></span>
+    </div>
+  </a>
+
+  <!-- A+C refined -->
+  <a class="card" href="direction-ac-cinematic-field.html" data-reveal>
+    <div class="card__hue-bar" style="--chue:#4F6B4A"></div>
+    <div class="thumb tC">
+      <div class="col" style="background:#4F6B4A"></div>
+      <div class="col" style="background:#5F8FA3"></div>
+      <div class="seal"><img src="../assets/images/future-cityscape.jpg" alt="" /></div>
+      <div class="lbl">Về<br>Huế</div>
+    </div>
+    <div class="card__body">
+      <div class="card__no">Direction A+C · Refined</div>
+      <div class="card__t">Cinematic Color Field</div>
+      <div class="card__d">Colour-field panels with full-bleed parallax photography behind a chamfer-cut seam — immersive and premium, without the riso treatment.</div>
+      <div class="card__tags"><span class="tag">Colour field</span><span class="tag">Parallax</span><span class="tag">Seal seam</span></div>
+      <span class="open">Open direction <i>→</i></span>
+    </div>
+  </a>
+</div>
+
+<!-- ── CLOSING PARALLAX ── -->
+<section class="close-px" id="closePx">
+  <div class="close-px__img" data-closepx><img src="../assets/images/spirituality-temple.jpg" alt=""></div>
+  <div class="close-px__hue" id="closePxHue" style="background:#6E4A7E"></div>
+  <div class="close-px__scrim"></div>
+  <div class="close-px__in">
+    <h2 class="close-px__h">Khám phá<br>Huế.</h2>
+    <div class="close-px__stripe">
+      <span style="background:#B7352A"></span>
+      <span style="background:#C99A3A"></span>
+      <span style="background:#6E4A7E"></span>
+      <span style="background:#4F6B4A"></span>
+      <span style="background:#5F8FA3"></span>
+    </div>
+    <div class="close-px__en">Discover the five hues of the imperial city</div>
+  </div>
+</section>
+
+<!-- ── PARALLAX JS ── -->
+<script>
+(function(){
+  let speed=0.18,enabled=true,ticking=false;
+  const heroEl=document.querySelector('.hero');
+  const heroPx=document.getElementById('heroParallax');
+  const midPxEl=document.querySelector('[data-midpx]');
+  const closePxEl=document.querySelector('[data-closepx]');
+  const splitCols=document.querySelectorAll('.hue-split__col');
+  window.__heroParallax={setSpeed:function(v){speed=v;},setEnabled:function(v){enabled=v;}};
+  function shiftEl(el,spd,ref){
+    if(!el)return;
+    var r=(ref||el.parentElement).getBoundingClientRect();
+    if(r.bottom<-200||r.top>window.innerHeight+200)return;
+    var center=r.top+r.height/2-window.innerHeight/2;
+    el.style.transform='translate3d(0,'+(-center*spd).toFixed(1)+'px,0)';
+  }
+  function frame(){
+    if(enabled){
+      shiftEl(heroPx,speed,heroEl);
+      shiftEl(midPxEl,0.13);
+      shiftEl(closePxEl,0.15);
+      splitCols.forEach(function(col){
+        var inner=col.querySelector('.hue-split__px');
+        if(!inner)return;
+        shiftEl(inner,parseFloat(inner.getAttribute('data-spxspeed'))||0.14,col);
+      });
+    }
+    ticking=false;
+  }
+  function onS(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    window.addEventListener('scroll',onS,{passive:true});
+    window.addEventListener('resize',onS);
+  }
+  frame();
+})();
+</script>
+
+<!-- ── REVEAL JS ── -->
+<script>
+(function(){
+  const io=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+})();
+</script>
+
+<!-- ── TWEAKS ── -->
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+const HUES=[
+  {label:'Red (Cuisine)',    v:'#B7352A'},
+  {label:'Gold (Heritage)',  v:'#C99A3A'},
+  {label:'Purple (Devotion)',v:'#6E4A7E'},
+  {label:'Green (Customs)',  v:'#4F6B4A'},
+  {label:'Blue (Tomorrow)',  v:'#5F8FA3'},
+];
+const DEFAULTS=/*EDITMODE-BEGIN*/{
+  "featuredHue": "#5F8FA3",
+  "parallaxDepth": 0.18,
+  "hueBands": "normal",
+  "hueIndex": false,
+  "cardBars": "normal",
+  "dividers": true,
+  "showSplit": false,
+  "showMidPx": true,
+  "midPxHue": "#4F6B4A",
+  "showClosePx": true,
+  "closePxHue": "#6E4A7E",
+  "illustrations": false,
+  "halftone": false
+}/*EDITMODE-END*/;
+
+function IndexTweaks(){
+  const [t,setTweak]=useTweaks(DEFAULTS);
+
+  React.useEffect(()=>{
+    // featured hue
+    const h=t.featuredHue;
+    document.documentElement.style.setProperty('--featured-hue',h);
+    ['featureFld','featureWash','featureTag','featureOpen'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.style.background=h;
+    });
+    // parallax
+    if(window.__heroParallax){
+      window.__heroParallax.setSpeed(t.parallaxDepth);
+      window.__heroParallax.setEnabled(t.parallaxDepth>0);
+    }
+    // hue bands (hero stripe)
+    document.body.classList.toggle('stripe-hidden',t.hueBands==='hidden');
+    document.body.classList.toggle('stripe-thick',t.hueBands==='thick');
+    // hue index
+    document.body.classList.toggle('hide-hue-index',!t.hueIndex);
+    // card bars
+    document.body.classList.toggle('card-no-hue',t.cardBars==='hidden');
+    document.body.classList.toggle('card-fat-hue',t.cardBars==='thick');
+    // dividers
+    document.body.classList.toggle('hide-dividers',!t.dividers);
+    document.body.classList.toggle('thick-dividers',t.dividers&&t.cardBars==='thick');
+    // new parallax sections
+    document.body.classList.toggle('hide-split',!t.showSplit);
+    document.body.classList.toggle('hide-mid-px',!t.showMidPx);
+    var mh=document.getElementById('midPxHue'); if(mh)mh.style.background=t.midPxHue;
+    document.body.classList.toggle('hide-close-px',!t.showClosePx);
+    var ch=document.getElementById('closePxHue'); if(ch)ch.style.background=t.closePxHue;
+  },[t.featuredHue,t.parallaxDepth,t.hueBands,t.hueIndex,t.cardBars,t.dividers,t.showSplit,t.showMidPx,t.midPxHue,t.showClosePx,t.closePxHue]);
+
+  return(
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Featured direction"/>
+      <TweakColor label="Accent hue" value={t.featuredHue} options={HUES.map(h=>h.v)} onChange={v=>setTweak('featuredHue',v)}/>
+
+      <TweakSection label="Parallax"/>
+      <TweakSlider label="Depth" value={t.parallaxDepth} min={0} max={0.38} step={0.01} onChange={v=>setTweak('parallaxDepth',v)}/>
+
+      <TweakSection label="Parallax sections"/>
+      <TweakToggle label="5-panel hue split" value={t.showSplit} onChange={v=>setTweak('showSplit',v)}/>
+      <TweakToggle label="Mid-page break" value={t.showMidPx} onChange={v=>setTweak('showMidPx',v)}/>
+      <TweakColor label="Mid-page hue" value={t.midPxHue} options={['#B7352A','#C99A3A','#6E4A7E','#4F6B4A','#5F8FA3']} onChange={v=>setTweak('midPxHue',v)}/>
+      <TweakToggle label="Closing parallax" value={t.showClosePx} onChange={v=>setTweak('showClosePx',v)}/>
+      <TweakColor label="Closing hue" value={t.closePxHue} options={['#B7352A','#C99A3A','#6E4A7E','#4F6B4A','#5F8FA3']} onChange={v=>setTweak('closePxHue',v)}/>
+      <TweakSection label="Color blocks"/>
+      <TweakToggle label="Five Hues index" value={t.hueIndex} onChange={v=>setTweak('hueIndex',v)}/>
+      <TweakRadio label="Hero hue stripe" value={t.hueBands} options={['hidden','normal','thick']} onChange={v=>setTweak('hueBands',v)}/>
+      <TweakRadio label="Card hue bars" value={t.cardBars} options={['hidden','normal','thick']} onChange={v=>setTweak('cardBars',v)}/>
+      <TweakToggle label="Hue divider band" value={t.dividers} onChange={v=>setTweak('dividers',v)}/>
+    </TweaksPanel>
+  );
+}
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<IndexTweaks/>);
+</script>
+</body>
+</html>

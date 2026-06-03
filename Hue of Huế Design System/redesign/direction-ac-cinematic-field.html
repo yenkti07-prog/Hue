@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hue of Huế — Cinematic Color Field</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ease:cubic-bezier(.16,1,.3,1)}
+  body{font-family:'DTMeman',system-ui,sans-serif;color:#fff;background:#0c0a09;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block}a{color:inherit;text-decoration:none}
+
+  .stage{height:100vh;overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  .panel{height:100vh;min-height:660px;scroll-snap-align:start;position:relative;display:flex;align-items:center;overflow:hidden}
+
+  /* top bar */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;padding:24px 48px}
+  .bar__logo{height:38px;filter:brightness(0) invert(1)}
+  .bar__right{margin-left:auto;display:flex;align-items:center;gap:20px}
+  .lang{background:none;border:0;color:#fff;font-family:inherit;font-size:14px;cursor:pointer;letter-spacing:.04em}
+  .lang b{font-weight:600}.lang span{opacity:.4;margin:0 5px}
+
+  /* dot nav */
+  .dots{position:fixed;right:38px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:15px}
+  .dots button{position:relative;display:flex;align-items:center;justify-content:flex-end;background:none;border:0;cursor:pointer;color:#fff;height:13px}
+  .dots .d{width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);transition:all .35s var(--ease);flex:none}
+  .dots .t{position:absolute;right:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateX(8px);transition:all .35s var(--ease);white-space:nowrap}
+  .dots button.on .d{background:#fff;transform:scale(1.4)}
+  .dots button.on .t{opacity:1;transform:none}
+
+  /* hero — full-bleed parallax */
+  .hero__media{position:absolute;inset:-10% 0;z-index:0;will-change:transform}
+  .hero__media img{width:100%;height:100%;object-fit:cover}
+  .hero__scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,10,9,.5),rgba(12,10,9,.15) 40%,rgba(12,10,9,.8))}
+  .hero__in{position:relative;z-index:2;width:100%;padding:0 48px;text-align:center}
+  .hero .kick{display:inline-flex;align-items:center;gap:14px;font-size:14px;letter-spacing:.34em;text-transform:uppercase;opacity:.92}
+  .hero .kick::before,.hero .kick::after{content:"";width:46px;height:1px;background:var(--gold)}
+  .hero h1{font-weight:500;font-size:clamp(110px,23vw,330px);line-height:.82;letter-spacing:-.02em;margin:12px 0 0}
+  .hero h1 em{display:block;font-style:normal;font-weight:300;font-size:.26em;letter-spacing:.04em;opacity:.92;margin-bottom:4px}
+  .hero__cue{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.75;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hero__cue::after{content:"";width:1px;height:46px;background:rgba(255,255,255,.6);animation:cue 2.2s var(--ease) infinite}
+  @keyframes cue{0%{transform:scaleY(.2);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(.2);transform-origin:bottom}}
+
+  /* hue panel — split: color field + full-bleed parallax photo */
+  .panel__field{position:absolute;inset:0;z-index:0}
+  .panel__num{position:absolute;z-index:1;font-weight:500;font-size:60vh;line-height:.7;opacity:.08;pointer-events:none;user-select:none;will-change:transform}
+  .panel.left .panel__num{left:42%;bottom:-12%}
+  .panel.right .panel__num{right:42%;bottom:-12%}
+
+  /* ink illustration watermark — engraving treatment of the same subject */
+  .ink{position:absolute;z-index:1;width:60%;max-width:740px;opacity:.26;pointer-events:none;user-select:none;will-change:transform;mix-blend-mode:multiply}
+  .ink img{width:100%;display:block}
+  .panel.left .ink{left:-5%;bottom:-8%}
+  .panel.right .ink{right:-5%;bottom:-8%}
+  .panel.field-only .ink{left:50%;transform:translateX(-50%);bottom:-10%;width:46%;max-width:560px;opacity:.2}
+
+  /* photo half */
+  .photo{position:absolute;top:0;bottom:0;width:50%;z-index:2;overflow:hidden}
+  .panel.left .photo{right:0;clip-path:polygon(64px 0,100% 0,100% 100%,0 100%,0 64px)}
+  .panel.right .photo{left:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+  .photo__inner{position:absolute;inset:-12% 0;will-change:transform}
+  .photo__inner img{width:100%;height:100%;object-fit:cover}
+  .photo__wash{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.32}
+
+  /* text half */
+  .panel__in{position:relative;z-index:3;width:100%;max-width:1320px;margin:0 auto;padding:0 56px;display:flex}
+  .panel.left .panel__txt{width:50%;padding-right:7%}
+  .panel.right .panel__txt{width:50%;margin-left:50%;padding-left:7%}
+  .panel__lbl{display:flex;align-items:center;gap:14px;font-size:14px;letter-spacing:.28em;text-transform:uppercase;opacity:.92}
+  .panel__lbl::before{content:"";width:40px;height:1px;background:currentColor}
+  .panel h2{font-weight:500;font-size:clamp(50px,6.4vw,98px);line-height:.92;letter-spacing:-.015em;margin:22px 0 0}
+  .linemask{display:block;overflow:hidden}
+  .linemask>span{display:block;transform:translateY(110%);transition:transform 1s var(--ease)}
+  .panel.active .linemask>span{transform:none}
+  .panel.active .linemask:nth-child(2)>span{transition-delay:.08s}
+  .panel__body{font-weight:300;font-size:20px;line-height:1.62;margin-top:26px;max-width:430px;opacity:0;transform:translateY(24px);transition:all 1s var(--ease) .22s}
+  .panel.active .panel__body{opacity:.95;transform:none}
+  .panel__stat{display:flex;align-items:baseline;gap:16px;margin-top:30px;opacity:0;transform:translateY(24px);transition:all 1s var(--ease) .32s}
+  .panel.active .panel__stat{opacity:1;transform:none}
+  .panel__stat b{font-size:clamp(56px,7vw,104px);font-weight:500;line-height:.9}
+  .panel__stat span{font-size:16px;font-weight:300;opacity:.86;max-width:160px;line-height:1.35}
+  .panel__cta{margin-top:30px;display:inline-flex;align-items:center;gap:13px;height:54px;padding:0 9px 0 26px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;font-size:16px;white-space:nowrap;opacity:0;transform:translateY(24px);transition:all 1s var(--ease) .38s,background .25s,color .25s}
+  .panel.active .panel__cta{opacity:1;transform:translateY(0)}
+  .panel__cta:hover{background:#fff;color:#16120e;border-color:#fff}
+  .panel__cta i{width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal}
+
+  /* color-field-only (heritage) */
+  .panel.field-only .photo{display:none}
+  .panel.field-only .panel__in{justify-content:center;text-align:center}
+  .panel.field-only .panel__txt{width:auto;max-width:760px;padding:0!important;margin:0!important}
+  .panel.field-only .panel__lbl{justify-content:center}
+  .panel.field-only .panel__body{margin-left:auto;margin-right:auto}
+  .panel.field-only .panel__stat{justify-content:center}
+  .panel.field-only .panel__num{left:50%;transform:translateX(-50%);bottom:-14%}
+
+  /* outro */
+  .outro{background:#0c0a09;text-align:center}
+  .outro h3{font-weight:400;font-size:clamp(40px,6vw,86px);line-height:1.02;letter-spacing:-.01em;max-width:14ch;margin:0 auto}
+  .outro a{margin-top:36px;display:inline-flex;align-items:center;gap:13px;height:58px;padding:0 10px 0 30px;background:#fff;color:#0c0a09;border-radius:999px;font-size:18px;transition:transform .2s}
+  .outro a:hover{transform:translateY(-2px)}
+  .outro a i{width:36px;height:36px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal}
+  .outro__logo{height:56px;filter:brightness(0) invert(1);opacity:.9;margin-bottom:38px}
+
+  @media(max-width:880px){
+    .dots{display:none}
+    .photo{position:relative;width:100%;height:46%;clip-path:none!important}
+    .panel{flex-direction:column;justify-content:center}
+    .panel__in{padding:0 32px}
+    .panel.left .panel__txt,.panel.right .panel__txt{width:100%;margin:0;padding:0}
+    .panel.left .photo,.panel.right .photo{position:absolute;top:auto;bottom:0;height:42%}
+    .panel__txt{margin-bottom:44%!important}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <img class="bar__logo" src="../assets/logo/hue-of-hue-logo.png" alt="Hue of Huế" />
+  <div class="bar__right">
+    <button class="lang" id="lang"><b data-vi>VN</b><span>/</span><b data-en style="font-weight:300">EN</b></button>
+  </div>
+</div>
+<nav class="dots" id="dots"></nav>
+
+<div class="stage" id="stage">
+  <section class="panel hero" data-i="0" id="p-hero">
+    <div class="hero__media" data-px="0.16"><img id="heroimg" alt=""></div>
+    <div class="hero__scrim"></div>
+    <div class="hero__in">
+      <span class="kick" data-t="tag">Sắc màu Cố đô</span>
+      <h1><em data-t="pre">Về</em><span id="heroword">Huế</span></h1>
+    </div>
+    <div class="hero__cue">Scroll</div>
+  </section>
+  <section class="panel outro" data-i="6" id="p-outro">
+    <div class="hero__in">
+      <img class="outro__logo" src="../assets/logo/hue-of-hue-logo.png" alt="">
+      <h3 data-t="footh">Mỗi sắc màu là một câu chuyện.</h3>
+      <a href="#p-hero" id="outrocta"><span data-t="footcta">Bắt đầu hành trình</span><i>→</i></a>
+    </div>
+  </section>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const {HUES,HERO,T}=window.HOH;
+  let lang=localStorage.getItem('hoh_lang')||'vi';
+  const COPY={tag:HERO.tag,pre:HERO.pre,
+    footh:{vi:'Mỗi sắc màu là một câu chuyện.',en:'Every colour is a story.'},
+    footcta:HERO.cta};
+  const stage=document.getElementById('stage');
+  const outro=document.getElementById('p-outro');
+  const lines=arr=>arr.map(t=>`<span class="linemask"><span>${t}</span></span>`).join('');
+
+  function buildPanels(){
+    document.querySelectorAll('.panel.hue').forEach(e=>e.remove());
+    HUES.forEach((h,idx)=>{
+      const sec=document.createElement('section');
+      sec.className='panel hue '+(idx%2?'right':'left')+(h.colorField?' field-only':'');
+      sec.dataset.i=idx+1; sec.id='p-'+h.id;
+      sec.innerHTML=`
+        <div class="panel__field" style="background:${h.hue}"></div>
+        ${h.ink?`<div class="ink" data-px="0.07"><img src="${h.ink}" alt=""></div>`:''}
+        <div class="panel__num" data-px="0.05">${h.no}</div>
+        ${h.colorField?'':`<div class="photo"><div class="photo__inner" data-px="0.12"><img src="${h.image}" alt=""></div><div class="photo__wash" style="background:${h.hue}"></div></div>`}
+        <div class="panel__in"><div class="panel__txt">
+          <div class="panel__lbl">${h.no} — <span data-s></span></div>
+          <h2>${lines(h.title[lang])}</h2>
+          <p class="panel__body" data-b></p>
+          ${h.stat?`<div class="panel__stat"><b>${h.stat.n}</b><span data-st></span></div>`:''}
+          <a class="panel__cta" href="#" onclick="return false"><span data-c></span><i>→</i></a>
+        </div></div>`;
+      stage.insertBefore(sec,outro);
+      sec.querySelector('[data-s]').textContent=lang==='vi'?h.short:h.shortEn;
+      sec.querySelector('[data-b]').textContent=h.body[lang];
+      if(h.stat)sec.querySelector('[data-st]').textContent=h.stat.label[lang];
+      sec.querySelector('[data-c]').textContent=lang==='vi'?'Khám phá':'Explore';
+    });
+  }
+
+  function buildDots(){
+    const d=document.getElementById('dots'); d.innerHTML='';
+    const items=[{id:'p-hero',t:'Huế'}].concat(HUES.map(h=>({id:'p-'+h.id,t:(lang==='vi'?h.short:h.shortEn)})));
+    items.forEach(it=>{
+      const b=document.createElement('button');
+      b.innerHTML=`<span class="t">${it.t}</span><span class="d"></span>`;
+      b.onclick=()=>document.getElementById(it.id).scrollIntoView({behavior:'smooth'});
+      b.dataset.id=it.id; d.appendChild(b);
+    });
+  }
+
+  function applyStatic(){
+    document.documentElement.lang=lang;
+    document.getElementById('heroimg').src=HERO.image;
+    document.getElementById('heroword').textContent=HERO.word;
+    document.querySelectorAll('[data-t]').forEach(e=>{const k=e.getAttribute('data-t');if(COPY[k])e.textContent=T(COPY[k],lang);});
+    const lb=document.getElementById('lang');
+    lb.querySelector('[data-vi]').style.fontWeight=lang==='vi'?600:300;
+    lb.querySelector('[data-en]').style.fontWeight=lang==='en'?600:300;
+  }
+
+  let io;
+  function observe(){
+    if(io)io.disconnect();
+    const dots=[...document.querySelectorAll('.dots button')];
+    io=new IntersectionObserver(ents=>{
+      ents.forEach(en=>{ if(en.isIntersecting){
+        en.target.classList.add('active');
+        dots.forEach(b=>b.classList.toggle('on',b.dataset.id===en.target.id));
+      }});
+    },{root:stage,threshold:0.55});
+    document.querySelectorAll('.panel').forEach(p=>io.observe(p));
+  }
+
+  // parallax tied to the inner stage scroll
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking=false;
+  function px(){
+    const vc=stage.clientHeight/2;
+    document.querySelectorAll('[data-px]').forEach(m=>{
+      const p=m.closest('.panel'); const r=p.getBoundingClientRect();
+      if(r.bottom<-100||r.top>stage.clientHeight+100)return;
+      const sp=parseFloat(m.getAttribute('data-px'))||0.1;
+      const center=r.top+r.height/2-vc;
+      const base=m.classList.contains('photo__inner')||m.classList.contains('hero__media')?' scale(1.14)':'';
+      m.style.transform=`translate3d(0,${(-center*sp).toFixed(1)}px,0)${base}`;
+    });
+    ticking=false;
+  }
+  function onScroll(){ if(!reduce&&!ticking){ticking=true;requestAnimationFrame(px);} }
+
+  function render(){
+    applyStatic(); buildPanels(); buildDots(); observe();
+    document.querySelector('#p-hero').classList.add('active');
+    px();
+  }
+  render();
+  stage.addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',()=>px());
+  document.getElementById('lang').addEventListener('click',()=>{lang=lang==='vi'?'en':'vi';localStorage.setItem('hoh_lang',lang);render();});
+})();
+</script>
+</body>
+</html>

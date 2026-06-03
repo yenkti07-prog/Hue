@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hue of Huế — Cinematic</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ease:cubic-bezier(.22,1,.36,1)}
+  html{scroll-behavior:smooth}
+  body{font-family:'DTMeman',system-ui,sans-serif;color:#fff;background:#0c0a09;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block}
+  a{color:inherit;text-decoration:none}
+
+  /* progress bar */
+  .progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--gold);
+    transform:scaleX(0);transform-origin:0 50%;z-index:90;transition:transform .1s linear}
+
+  /* nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;gap:40px;
+    padding:26px 56px;transition:background .4s var(--ease),padding .4s var(--ease),backdrop-filter .4s}
+  .nav.solid{background:rgba(12,10,9,.72);backdrop-filter:blur(14px) saturate(1.2);padding:16px 56px}
+  .nav__logo{height:40px;filter:brightness(0) invert(1)}
+  .nav__links{display:flex;gap:30px;margin-left:8px}
+  .nav__links a{font-weight:300;font-size:16px;letter-spacing:.01em;opacity:.85;transition:opacity .2s}
+  .nav__links a:hover{opacity:1}
+  .nav__right{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .lang{background:none;border:0;color:#fff;font-family:inherit;font-size:15px;cursor:pointer;letter-spacing:.04em}
+  .lang b{font-weight:600}.lang span{opacity:.4;margin:0 5px}
+  .navcta{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 8px 0 20px;border:1px solid rgba(255,255,255,.45);
+    border-radius:999px;font-size:15px;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+  .navcta:hover{background:#fff;color:#0c0a09;border-color:#fff}
+  .navcta i{width:26px;height:26px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:13px}
+
+  /* hero */
+  .hero{position:relative;height:100vh;min-height:680px;overflow:hidden;display:flex;align-items:flex-end}
+  .hero__media{position:absolute;inset:-12% 0;z-index:0;will-change:transform}
+  .hero__media img{width:100%;height:100%;object-fit:cover}
+  .hero__scrim{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(12,10,9,.45) 0%,rgba(12,10,9,0) 30%,rgba(12,10,9,.15) 55%,rgba(12,10,9,.85) 100%)}
+  .hero__inner{position:relative;z-index:2;width:100%;padding:0 56px 7vh;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+  .kicker{display:inline-flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;opacity:.92}
+  .kicker::before{content:"";width:46px;height:1px;background:var(--gold)}
+  .hero h1{font-weight:500;font-size:clamp(90px,20vw,290px);line-height:.86;letter-spacing:-.02em;margin:18px 0 0}
+  .hero h1 small{display:block;font-size:.34em;font-weight:300;letter-spacing:.02em;opacity:.95;margin-bottom:6px}
+  .hero__aside{max-width:360px;padding-bottom:14px}
+  .hero__aside p{font-weight:300;font-size:19px;line-height:1.6;opacity:.9}
+  .hero__cta{margin-top:22px;display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 10px 0 26px;
+    background:var(--gold);color:#fff;border-radius:999px;font-size:18px;transition:filter .2s,transform .2s}
+  .hero__cta:hover{filter:brightness(1.08);transform:translateY(-2px)}
+  .hero__cta i{width:34px;height:34px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal}
+  .scrollcue{position:absolute;left:56px;bottom:7vh;z-index:2;font-size:13px;letter-spacing:.24em;text-transform:uppercase;opacity:.7;
+    writing-mode:vertical-rl;display:flex;align-items:center;gap:14px}
+  .scrollcue::after{content:"";width:1px;height:54px;background:rgba(255,255,255,.6);animation:cue 2.2s var(--ease) infinite}
+  @keyframes cue{0%{transform:scaleY(.2);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(.2);transform-origin:bottom}}
+
+  /* hue chapter — full viewport cinematic */
+  .chap{position:relative;height:100vh;min-height:680px;overflow:hidden;display:flex;align-items:flex-end}
+  .chap__media{position:absolute;inset:-12% 0;z-index:0;will-change:transform}
+  .chap__media img{width:100%;height:100%;object-fit:cover}
+  .chap__tint{position:absolute;inset:0;z-index:1;mix-blend-mode:multiply;opacity:.42}
+  .chap__scrim{position:absolute;inset:0;z-index:2}
+  .chap__inner{position:relative;z-index:3;width:100%;padding:0 56px 8vh;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:40px}
+  .chap.right .chap__inner{direction:rtl}
+  .chap.right .chap__inner>*{direction:ltr}
+  .chap__no{font-size:15px;letter-spacing:.3em;font-weight:400;opacity:.8;display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .chap__no::before{content:"";width:40px;height:1px;background:currentColor;opacity:.7}
+  .chap h2{font-weight:500;font-size:clamp(54px,7.4vw,118px);line-height:.92;letter-spacing:-.015em}
+  .chap h2 span{display:block}
+  .chap__copy{max-width:440px;padding-bottom:10px}
+  .chap__copy p{font-weight:300;font-size:19px;line-height:1.62;opacity:.92}
+  .chap__link{margin-top:20px;display:inline-flex;align-items:center;gap:12px;font-size:16px;letter-spacing:.04em;white-space:nowrap;
+    border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:5px;transition:gap .25s,border-color .25s}
+  .chap__link:hover{gap:20px;border-color:#fff}
+  .chap__stat{display:flex;align-items:baseline;gap:14px;margin-top:30px}
+  .chap__stat b{font-size:clamp(46px,5vw,76px);font-weight:500;line-height:1}
+  .chap__stat span{font-size:16px;font-weight:300;opacity:.85;max-width:150px;line-height:1.35}
+
+  /* heritage color field */
+  .field{position:relative;min-height:100vh;display:flex;align-items:center;padding:0 56px;overflow:hidden}
+  .field__big{position:absolute;right:-2%;bottom:-8%;font-size:46vh;font-weight:500;line-height:.7;opacity:.1;pointer-events:none;color:#fff}
+  .field__inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;width:100%}
+  .field h2{font-weight:500;font-size:clamp(60px,8vw,132px);line-height:.9;letter-spacing:-.015em}
+  .field__copy p{font-weight:300;font-size:21px;line-height:1.6;max-width:430px;opacity:.95;margin-top:14px}
+  .field__statbox{border-top:1px solid rgba(255,255,255,.4);padding-top:26px;margin-top:38px}
+  .field__statbox b{font-size:clamp(80px,11vw,150px);font-weight:500;line-height:.9;display:block}
+  .field__statbox span{font-size:18px;font-weight:300;opacity:.9;letter-spacing:.02em}
+
+  /* reveal */
+  [data-reveal]{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  [data-reveal].is-in{opacity:1;transform:none}
+  [data-reveal=fade]{transform:none}
+
+  /* footer */
+  .foot{background:#0c0a09;padding:80px 56px 48px;border-top:1px solid rgba(255,255,255,.1)}
+  .foot__top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .foot__top h3{font-weight:400;font-size:clamp(34px,4vw,60px);line-height:1.05;max-width:620px}
+  .foot__cta{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 10px 0 28px;background:#fff;color:#0c0a09;
+    border-radius:999px;font-size:18px;transition:transform .2s}
+  .foot__cta:hover{transform:translateY(-2px)}
+  .foot__cta i{width:34px;height:34px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal}
+  .foot__bar{display:flex;justify-content:space-between;align-items:center;margin-top:64px;padding-top:26px;
+    border-top:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:300;opacity:.6;flex-wrap:wrap;gap:12px}
+  .foot__logo{height:54px;filter:brightness(0) invert(1);opacity:.9}
+
+  @media(max-width:860px){
+    .nav__links{display:none}
+    .chap__inner,.field__inner{grid-template-columns:1fr}
+    .hero__inner{flex-direction:column;align-items:flex-start}
+    .hero__aside{max-width:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" data-progress></div>
+
+<nav class="nav" id="nav">
+  <img class="nav__logo" src="../assets/logo/hue-of-hue-logo.png" alt="Hue of Huế" />
+  <div class="nav__links" id="navlinks"></div>
+  <div class="nav__right">
+    <button class="lang" id="lang"><b data-vi>VN</b><span>/</span><b data-en style="font-weight:300">EN</b></button>
+    <a class="navcta" href="#hue-cuisine"><span data-t="cta">Khám phá</span><i>→</i></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero__media" data-parallax="0.18"><img id="heroimg" alt="Sông Hương" /></div>
+  <div class="hero__scrim"></div>
+  <div class="hero__inner">
+    <div>
+      <span class="kicker" data-reveal data-t="tag">Sắc màu Cố đô</span>
+      <h1 data-reveal data-delay="80"><small data-t="pre">Về</small><span id="heroword">Huế</span></h1>
+    </div>
+    <div class="hero__aside" data-reveal data-delay="180">
+      <p data-t="blurb"></p>
+      <a class="hero__cta" href="#hue-cuisine"><span data-t="cta2">Bắt đầu hành trình</span><i>→</i></a>
+    </div>
+  </div>
+  <div class="scrollcue">Scroll</div>
+</header>
+
+<main id="chapters"></main>
+
+<footer class="foot">
+  <div class="foot__top">
+    <h3 data-reveal data-t="footh">Mỗi sắc màu là một câu chuyện đang chờ bạn khám phá.</h3>
+    <a class="foot__cta" href="#top" data-reveal><span data-t="footcta">Lên kế hoạch hành trình</span><i>→</i></a>
+  </div>
+  <div class="foot__bar">
+    <img class="foot__logo" src="../assets/logo/hue-of-hue-logo.png" alt="" />
+    <span>© 2026 Hue of Huế — Sở Du lịch Thành phố Huế</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="motion.js"></script>
+<script>
+(function(){
+  const {HUES,HERO,NAV,T}=window.HOH;
+  let lang=localStorage.getItem('hoh_lang')||'vi';
+
+  const COPY={
+    cta:{vi:'Khám phá',en:'Explore'}, cta2:HERO.cta, tag:HERO.tag, pre:HERO.pre, blurb:HERO.blurb,
+    footh:{vi:'Mỗi sắc màu là một câu chuyện đang chờ bạn khám phá.',en:'Every colour is a story waiting to be discovered.'},
+    footcta:{vi:'Lên kế hoạch hành trình',en:'Plan your journey'},
+  };
+
+  function buildChapters(){
+    const root=document.getElementById('chapters'); root.innerHTML='';
+    HUES.forEach((h,i)=>{
+      if(h.colorField){
+        const s=document.createElement('section');
+        s.className='field'; s.id='hue-'+h.id; s.style.background=h.hue;
+        s.innerHTML=`
+          <div class="field__big">${h.short[0]||'2'}</div>
+          <div class="field__inner">
+            <div>
+              <div class="chap__no" data-reveal>${h.no} — <span data-hue-short></span></div>
+              <h2 data-reveal data-delay="60"><span data-hue-t0></span><span data-hue-t1></span></h2>
+            </div>
+            <div class="field__copy" data-reveal data-delay="140">
+              <p data-hue-body></p>
+              <div class="field__statbox"><b>${h.stat.n}</b><span data-hue-stat></span></div>
+            </div>
+          </div>`;
+        root.appendChild(s); fill(s,h);
+      } else {
+        const s=document.createElement('section');
+        s.className='chap '+(i%2?'right':''); s.id='hue-'+h.id;
+        s.innerHTML=`
+          <div class="chap__media" data-parallax="0.12"><img alt=""></div>
+          <div class="chap__tint" style="background:${h.hue}"></div>
+          <div class="chap__scrim" style="background:linear-gradient(${i%2?'285':'75'}deg,rgba(12,10,9,.82) 0%,rgba(12,10,9,.32) 42%,rgba(12,10,9,0) 72%)"></div>
+          <div class="chap__inner">
+            <div>
+              <div class="chap__no" data-reveal>${h.no} — <span data-hue-short></span></div>
+              <h2 data-reveal data-delay="60"><span data-hue-t0></span><span data-hue-t1></span></h2>
+            </div>
+            <div class="chap__copy" data-reveal data-delay="150">
+              <p data-hue-body></p>
+              ${h.stat?`<div class="chap__stat"><b>${h.stat.n}</b><span data-hue-stat></span></div>`:''}
+              <a class="chap__link" href="#" onclick="return false" style="color:#fff"><span data-hue-cta></span> →</a>
+            </div>
+          </div>`;
+        s.querySelector('img').src=h.image;
+        root.appendChild(s); fill(s,h);
+      }
+    });
+  }
+
+  function fill(s,h){
+    s.querySelectorAll('[data-hue-short]').forEach(e=>e.textContent=(lang==='vi'?h.short:h.shortEn));
+    const t0=s.querySelector('[data-hue-t0]'),t1=s.querySelector('[data-hue-t1]');
+    if(t0)t0.textContent=h.title[lang][0]; if(t1)t1.textContent=h.title[lang][1];
+    const b=s.querySelector('[data-hue-body]'); if(b)b.textContent=h.body[lang];
+    const st=s.querySelector('[data-hue-stat]'); if(st&&h.stat)st.textContent=h.stat.label[lang];
+    const c=s.querySelector('[data-hue-cta]'); if(c)c.textContent=(lang==='vi'?'Khám phá':'Explore');
+  }
+
+  function applyStatic(){
+    document.documentElement.lang=lang;
+    document.getElementById('heroimg').src=HERO.image;
+    document.getElementById('heroword').textContent=HERO.word;
+    const nl=document.getElementById('navlinks'); nl.innerHTML='';
+    NAV.links[lang].forEach(l=>{const a=document.createElement('a');a.href='#';a.textContent=l;a.onclick=e=>e.preventDefault();nl.appendChild(a);});
+    document.querySelectorAll('[data-t]').forEach(e=>{const k=e.getAttribute('data-t');if(COPY[k])e.textContent=T(COPY[k],lang);});
+    const lb=document.getElementById('lang');
+    lb.querySelector('[data-vi]').style.fontWeight=lang==='vi'?600:300;
+    lb.querySelector('[data-en]').style.fontWeight=lang==='en'?600:300;
+  }
+
+  function render(){ applyStatic(); buildChapters(); if(window.HOHMotion)window.HOHMotion.start(); }
+  render();
+
+  document.getElementById('lang').addEventListener('click',()=>{
+    lang=lang==='vi'?'en':'vi'; localStorage.setItem('hoh_lang',lang); render();
+  });
+
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>60);},{passive:true});
+})();
+</script>
+</body>
+</html>
